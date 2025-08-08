@@ -1,0 +1,26 @@
+/* Estilos para el modal de tipos de cliente */
+@import '../shared/ModalMainStyles.css';
+
+/* Estilos específicos para tipos de cliente */
+.tipo-clientes-content {
+  max-width: 1200px;
+}
+
+/* Personalizar el badge de nemotécnico */
+.nemotecnico-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+.descripcion-texto {
+  display: block;
+  line-height: 1.4;
+  color: #374151;
+}

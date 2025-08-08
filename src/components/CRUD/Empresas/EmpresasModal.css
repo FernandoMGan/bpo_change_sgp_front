@@ -1,0 +1,9 @@
+/* Estilos para el modal de empresas */
+@import '../shared/ModalMainStyles.css';
+
+/* Estilos específicos para empresas */
+.empresas-content {
+  max-width: 1200px;
+}
+
+/* Personalizaciones específicas para empresas si son necesarias */

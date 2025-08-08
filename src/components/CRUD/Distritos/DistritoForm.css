@@ -1,0 +1,18 @@
+/* Estilos para el formulario de distritos */
+@import '../shared/ModalStyles.css';
+
+/* Estilos específicos para distritos */
+.formulario-distrito {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Checkbox específico para distritos */
+.checkbox-group {
+  margin-bottom: 24px;
+}
+
+.checkbox-label {
+  font-size: 0.9rem;
+} 

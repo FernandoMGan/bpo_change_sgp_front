@@ -1,0 +1,14 @@
+Soy un programador latino principiante, necesito un código con comentarios en español con rutinas y funciones simples.
+El desarrollo del front debe ser en react con vite y ts + swc.
+Necesito un prompt para darle a cursor y que me genere el codigo para una aplicacion que tendra una landing page simple, tendra un navbar tipico
+"Inicio, Servicios, Presupuestos, Seguimiento, Contacto, Mas (Testimonios, Preguntas Frecuentes), Inicio de Sesion, tendra un icono (tipico mundo para translate),
+se usaran Español por defecto, Ingles, Portugues y Chino simplificado", los idiomas se tomaran de un json de translate.
+Cuando precione el ancla inicio de sesion, debe abrir un modal centrado para el loguin de usuario, el loguin de momento sera validado inicialmente
+por un mockup de usuario, se comparar contra un json, este contendra 2 usuarios (user : admin , Clave : toor | user : user , Clave : 1234).
+de ser validado el usuario y contraseña debe abrir redirigir a otra pestaña que tendra un dash board que cambiar segun sea el usuario un administrador o un usuario administrativo.
+Los 3 usuarios tendran un dashboard con puntos de control y alerta distintos.
+El usuario administrador de sistemas tendra el dashboard completo, los usuarios de gerencia con maestros de gerencia y maestros de usuario. y los usuarios razos usaran el dash board
+con los maestros de usuarios.
+Todos los usuarios usaran los favoritos y veran las anclas que solo tengan accesos.
+si loguea cambiara el navbar un Dashbord en lugar de Inicio y tendra un slide izquierdo como se ve en la foto, sipreciona el boton superior derecho de loagout
+debe cerrar sesion y volver al Inicio de la landing.

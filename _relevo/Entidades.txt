@@ -1,0 +1,152 @@
+
+## Entidades
+
+Suscriptores
+{
+	id			: UUIDV7 (Autogenerado),
+	nombre	    : 'VARCHAR(100)',
+	fantasia	: 'VARCHAR(150)',
+	ubicacion	: 
+							{
+								direccion : 'VARCHAR(255)',
+								telefono  : 'VARCHAR(20)', 
+								gps_latitud	:	'DECIMAL(10, 8)', // -90 a 90
+								gps_longitud 	: 	'DECIMAL(11, 8)', // -180 a 180  
+								localidad : 'VARCHAR(100),
+								pais : 'VARCHAR(3)', // Usar código ISO 3166-1
+								codigo_postal : 'VARCHAR(10)'
+							},
+	telefono_principal: 'VARCHAR(20)',
+	email        		: 'VARCHAR(254)', 
+	instagram			: 'VARCHAR(50)',
+	cuil_cuit			: 'VARCHAR(13)',
+	clave_recuperacion: 'VARCHAR(255)', // Hash, no texto plano
+	fecha_suscripcion: 'TIMESTAMP',
+    fecha_vencimiento: 'TIMESTAMP',
+	estado_suscripcion: 'active|suspended|cancelled',
+	created_at: 'TIMESTAMP', 		// Fecha y hora de creacion.
+	created_by: 'UUIDV7', 			// Usuario o sistema responsable de la creacion.
+    updated_at: 'TIMESTAMP', 		// Fecha y hora del ultimo cambio.
+    updated_by: 'UUIDV7', 			// Usuario responsable del ultimo cambio.
+    deleted_at: 'TIMESTAMP NULL' 	// Marca logica de borrado.
+}
+
+
+Empresas
+{
+	id					: UUIDV7 (Autogenerado)	,
+	id_suscriptor 		: UUIDV7 (Generado Previamente en Suscriptores),
+	descripcion			: 'Funcional Kids',
+	cuil_cuit			: '27276695091',
+	created_at: 'TIMESTAMP', 		// Fecha y hora de creacion.
+	created_by: 'UUIDV7', 			// Usuario o sistema responsable de la creacion.
+    updated_at: 'TIMESTAMP', 		// Fecha y hora del ultimo cambio.
+    updated_by: 'UUIDV7', 			// Usuario responsable del ultimo cambio.
+    deleted_at: 'TIMESTAMP NULL' 	// Marca logica de borrado.
+
+}
+
+Empleados
+{
+	id					: UUIDV7 (Autogenerado),
+	id_suscriptor 		: UUIDV7 (Generado Previamente en Suscriptores),
+	nombre				: 'VARCHAR(150)',
+	tiene_licencia		: 'BOOLEAN'
+	licencia_categoria	: 'ENUM(A1,A2,A3,A4,B1,B2,B3,B4,C1,C2,C3,D,E)',
+	licencia_vencimiento : 'DATE',
+	tipo_empleado		: 'ENUM(directo,contratista,subcontratista)',
+	empresa_contratista_id: 'UUIDV7 NULL' (Generado Previamente en Empresas),
+	documento_identidad	: 'VARCHAR(20)',
+    tipo_documento		: 'ENUM(dni,pasaporte,cedula)',
+    fecha_ingreso		: 'DATE',
+    estado				: 'ENUM(activo,inactivo,licencia)',
+	created_at			: 'TIMESTAMP', 		// Fecha y hora de creacion.
+	created_by			: 'UUIDV7', 			// Usuario o sistema responsable de la creacion.
+    updated_at			: 'TIMESTAMP', 		// Fecha y hora del ultimo cambio.
+    updated_by			: 'UUIDV7', 			// Usuario responsable del ultimo cambio.
+    deleted_at			: 'TIMESTAMP NULL' 	// Marca logica de borrado.
+
+}
+
+Distritos
+{
+    id				: 'UUIDV7',
+	id_suscriptor	: 'UUIDV7',
+    nombre			: 'VARCHAR(100)', // ej: "Distrito Norte"
+    descripcion		: 'TEXT NULL',
+    responsable_id	: 'UUIDV7', // FK a Empleados
+    codigo_interno	: 'VARCHAR(20)',
+    activo			: 'BOOLEAN DEFAULT true',
+	created_at		: 'TIMESTAMP', 		// Fecha y hora de creacion.
+	created_by		: 'UUIDV7', 			// Usuario o sistema responsable de la creacion.
+    updated_at		: 'TIMESTAMP', 		// Fecha y hora del ultimo cambio.
+    updated_by		: 'UUIDV7', 			// Usuario responsable del ultimo cambio.
+    deleted_at		: 'TIMESTAMP NULL' 	// Marca logica de borrado.
+
+}
+
+Sectores
+{
+    id				: 'UUIDV7',
+    id_distrito		: 'UUIDV7', // FK a Distritos
+    nombre			: 'VARCHAR(100)', // ej: "Sector A-1"
+    descripcion		: 'TEXT NULL',
+    responsable_id	: 'UUIDV7 NULL', // FK a Empleados
+    codigo_interno	: 'VARCHAR(20)',
+	created_at		: 'TIMESTAMP', 		// Fecha y hora de creacion.
+	created_by		: 'UUIDV7', 			// Usuario o sistema responsable de la creacion.
+    updated_at		: 'TIMESTAMP', 		// Fecha y hora del ultimo cambio.
+    updated_by		: 'UUIDV7', 			// Usuario responsable del ultimo cambio.
+    deleted_at		: 'TIMESTAMP NULL' 	// Marca logica de borrado.
+
+}
+
+Tareas
+{
+	id					: 'UUIDV7',
+    id_empresa			: 'UUIDV7',
+    numero_interno		: 'VARCHAR(20)', // Renombrar de id_interno
+    titulo				: 'VARCHAR(200)', // Agregar título corto
+    descripcion			: 'TEXT',
+    id_distrito			: 'UUIDV7',
+    id_sector			: 'UUIDV7',
+	gps_latitud			: 'DECIMAL(10, 8)', // -90 a 90
+	gps_longitud 		: 'DECIMAL(11, 8)', // -180 a 180  
+	tipo_necesidad		: 'ENUM('Plomería' | 'Electricidad' | 'Estructural' | 'Gas' | 'Climatización' | 'Servicios de Internet y Comunicaciones'
+						| 'Limpieza' | 'Jardinería' | 'Pintura y revestimientos' | 'Carpintería' | 'Cerrajería' | 'Albañilería y construcción menor'
+						| 'Vidriería' | 'Seguridad' | 'Control de plagas' | 'Mobiliario y equipamiento' | 'Mantenimiento informático' | 'Sistemas de agua y drenaje'
+						| 'Mantenimiento de ascensores y montacargas' | 'Servicios generales/auxiliares')',
+	id_solicitante		: 'UUIDV7',
+    id_asignado			: 'UUIDV7 NULL',
+	email_contacto		: 'VARCHAR(254) NULL',
+    telefono_contacto	: 'VARCHAR(20) NULL',
+	telefono_interno	: 'VARCHAR(10)',
+	telefono_tetra		: 'VARCHAR(10)',
+	fecha_solicitud		: 'TIMESTAMP',
+	fecha_programada	: 'TIMESTAMP NULL',
+    fecha_inicio		: 'TIMESTAMP NULL',
+    fecha_completada	: 'TIMESTAMP NULL',
+	estado				: 'ENUM(borrador,pendiente,asignada,en_progreso,en_revision,completada,cancelada,en_espera)'
+	prioridad			: 'ENUM(baja,normal,alta,critica)'
+	historial			: { Funcion que traera el historial de esta tarea en particular ordenado por fecha, operarios, },
+	operario_foto_video	: [], // Esto es un array que tendra fotos o videos y cada una puede tener una observacion descriptiva
+	operario_observ		: '', // Esta es una observacion general
+	created_at: 'TIMESTAMP', 		// Fecha y hora de creacion.
+	created_by: 'UUIDV7', 			// Usuario o sistema responsable de la creacion.
+    updated_at: 'TIMESTAMP', 		// Fecha y hora del ultimo cambio.
+    updated_by: 'UUIDV7', 			// Usuario responsable del ultimo cambio.
+    deleted_at: 'TIMESTAMP NULL' 	// Marca logica de borrado.
+}
+
+TareasArchivos: 
+{
+    id					: 'UUIDV7',
+    id_tarea			: 'UUIDV7',
+    nombre_archivo		: 'VARCHAR(255)',
+    ruta_archivo		: 'VARCHAR(500)',
+    tipo_archivo		: 'VARCHAR(50)',
+    tamaño				: 'BIGINT',
+    descripcion			: 'TEXT NULL',
+    updated_at			: 'TIMESTAMP', 		// Fecha y hora del ultimo cambio.
+    updated_by			: 'UUIDV7', 		// Usuario responsable del ultimo cambio.
+}

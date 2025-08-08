@@ -1,0 +1,39 @@
+/* Estilos para el modal de categorías de cliente */
+@import '../shared/ModalMainStyles.css';
+
+/* Estilos específicos para categorías de cliente */
+.categorias-cliente-content {
+  max-width: 1200px;
+}
+
+/* Badge personalizado para ID de categoría */
+.categoria-id-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-block;
+  min-width: 30px;
+  text-align: center;
+}
+
+/* Badge para orden */
+.orden-badge {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
+}
+
+.descripcion-texto {
+  display: block;
+  line-height: 1.4;
+  color: #374151;
+}

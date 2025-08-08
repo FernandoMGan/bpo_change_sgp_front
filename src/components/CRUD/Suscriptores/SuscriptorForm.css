@@ -1,0 +1,9 @@
+/* Estilos para el formulario de suscriptores */
+@import '../shared/ModalStyles.css';
+
+/* Estilos específicos para suscriptores */
+.formulario-suscriptor {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+} 

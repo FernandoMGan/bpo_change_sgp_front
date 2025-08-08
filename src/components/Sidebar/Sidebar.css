@@ -1,0 +1,289 @@
+/* Estilos para el componente Sidebar */
+
+/* Contenedor principal del sidebar */
+.sidebar {
+  width: 280px;
+  background: #2c3e50;
+  color: white;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenido del sidebar */
+.sidebar-contenido {
+  padding: 1rem 0;
+}
+
+/* Sección del menú */
+.seccion-menu {
+  margin-bottom: 0.5rem;
+}
+
+/* Encabezado de sección */
+.seccion-header {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #bdc3c7;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.seccion-header:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ecf0f1;
+}
+
+.seccion-titulo {
+  flex: 1;
+  text-align: left;
+}
+
+.icono-flecha {
+  font-size: 0.9rem;
+  transition: transform 0.3s ease;
+}
+
+/* Elementos de la sección */
+.seccion-elementos {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Elemento del menú */
+.elemento-menu {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem 0.75rem 2.5rem;
+  color: #ecf0f1;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+  font-size: 0.9rem;
+}
+
+.elemento-menu:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-left-color: #3498db;
+  transform: translateX(5px);
+}
+
+.elemento-menu.activo {
+  background: rgba(52, 152, 219, 0.2);
+  color: white;
+  border-left-color: #3498db;
+  font-weight: 500;
+}
+
+.elemento-menu.activo:hover {
+  background: rgba(52, 152, 219, 0.3);
+}
+
+/* Icono del elemento */
+.elemento-icono {
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.elemento-menu:hover .elemento-icono,
+.elemento-menu.activo .elemento-icono {
+  opacity: 1;
+}
+
+/* Título del elemento */
+.elemento-titulo {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Scrollbar personalizado */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Efectos de hover mejorados */
+.seccion-header:active {
+  transform: scale(0.98);
+}
+
+.elemento-menu:active {
+  transform: translateX(3px);
+}
+
+/* Transiciones suaves */
+.seccion-header,
+.elemento-menu,
+.icono-flecha {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.abierto {
+    transform: translateX(0);
+  }
+
+  .sidebar-contenido {
+    padding: 0.5rem 0;
+  }
+
+  .seccion-header {
+    padding: 1rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .elemento-menu {
+    padding: 1rem 1rem 1rem 2rem;
+    font-size: 1rem;
+  }
+
+  .elemento-icono {
+    font-size: 1.2rem;
+    margin-right: 1rem;
+  }
+}
+
+/* Estados de carga */
+.sidebar.cargando {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.sidebar.cargando::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Temas alternativos */
+.sidebar.tema-claro {
+  background: #f8f9fa;
+  color: #333;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.tema-claro .seccion-header {
+  color: #666;
+}
+
+.sidebar.tema-claro .seccion-header:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #333;
+}
+
+.sidebar.tema-claro .elemento-menu {
+  color: #555;
+}
+
+.sidebar.tema-claro .elemento-menu:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #333;
+}
+
+.sidebar.tema-claro .elemento-menu.activo {
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498db;
+}
+
+/* Animaciones adicionales */
+.seccion-elementos {
+  overflow: hidden;
+}
+
+.seccion-elementos.cerrando {
+  animation: slideUp 0.3s ease-in;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Indicadores visuales */
+.elemento-menu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+.elemento-menu:hover::before {
+  background: #3498db;
+}
+
+.elemento-menu.activo::before {
+  background: #3498db;
+} 

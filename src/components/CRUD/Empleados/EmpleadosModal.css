@@ -1,0 +1,346 @@
+/* Estilos para el modal de empleados */
+@import '../shared/ModalMainStyles.css';
+
+/* Estilos específicos para empleados */
+.empleados-content {
+  max-width: 1400px;
+}
+
+/* Personalizaciones específicas para empleados si son necesarias */
+
+/* Header con título */
+.empleados-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  margin-bottom: 0;
+}
+
+.empleados-header h1 {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.cerrar-boton {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.cerrar-boton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Barra de herramientas */
+.empleados-herramientas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0rem;
+  gap: 1rem;
+}
+
+.busqueda-container {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.busqueda-icono {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+.busqueda-input {
+  width: 100%;
+  padding: 0.6em 0.6em 0.6em 2.5em;
+  border: 1px solid #d9dee3;
+  border-radius: 5px;
+  font-size: 1em;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.busqueda-input:focus {
+  outline: none;
+  border-color: #229fa6;
+}
+
+.nuevo-boton {
+  background: #229fa6;
+  color: white;
+  border: none;
+  padding: 0.6em 1em;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  transition: background 0.2s;
+}
+
+.nuevo-boton:hover {
+  background: #1a8a90;
+}
+
+/* Contenedor de filtros */
+.filtros-container {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.filtro-boton {
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  padding: 0.6em 1.2em;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.filtro-boton:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+.filtro-boton.activo {
+  background: #229fa6;
+  color: white;
+  border-color: #229fa6;
+}
+
+.filtro-boton.activo:hover {
+  background: #1a8a90;
+}
+
+/* Contenedor de tablas */
+.tabla-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+/* Sección de tabla */
+.tabla-seccion {
+  margin-bottom: 2rem;
+}
+
+.tabla-seccion:last-child {
+  margin-bottom: 0;
+}
+
+.tabla-titulo {
+  color: #2d3a4a;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  padding: 1rem 1.5rem 0.5rem;
+  border-bottom: 2px solid #e5e9ee;
+  background: #f8fafc;
+}
+
+/* Tabla de inactivos */
+.tabla-inactivos {
+  border-top: 3px solid #e5e9ee;
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+
+.tabla-inactivos .tabla-titulo {
+  color: #6b7280;
+  background: #f9fafb;
+}
+
+/* Tabla de empleados */
+.empleados-tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 0;
+}
+
+.empleados-tabla thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.empleados-tabla th {
+  padding: 0.7em 1em;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #e5e9ee;
+  color: #477184;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.empleados-tabla td {
+  padding: 0.7em 1em;
+  border-bottom: 1px solid #e5e9ee;
+  color: #2d3a4a;
+}
+
+.empleados-tabla tbody tr:nth-child(even) {
+  background: #fcfcfc;
+}
+
+.empleados-tabla tbody tr:nth-child(odd) {
+  background: #fbf8f2;
+}
+
+.empleados-tabla tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Estado badge */
+.estado-badge {
+  display: inline-block;
+  padding: 0.2em 0.8em;
+  border-radius: 12px;
+  background: #e5f7f9;
+  color: #229fa6;
+  font-weight: bold;
+  font-size: 0.95em;
+  border: 1px solid #bbe5ea;
+  text-transform: uppercase;
+}
+
+.estado-badge.inactivo {
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+/* Botones de acciones */
+.acciones-botones {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.accion-boton {
+  background: none;
+  border: none;
+  padding: 0.3em 0.7em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.accion-boton.editar {
+  background: #fbbf24;
+  color: #92400e;
+}
+
+.accion-boton.editar:hover {
+  background: #f59e0b;
+  transform: translateY(-1px);
+}
+
+.accion-boton.eliminar {
+  background: #f87171;
+  color: #991b1b;
+}
+
+.accion-boton.eliminar:hover {
+  background: #ef4444;
+  transform: translateY(-1px);
+}
+
+/* Sin resultados */
+.sin-resultados {
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #6b7280;
+  background: white;
+}
+
+.sin-resultados p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .empleados-container {
+    padding: 1rem;
+  }
+  
+  .empleados-herramientas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .busqueda-container {
+    max-width: none;
+  }
+  
+  .filtros-container {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .empleados-tabla {
+    font-size: 0.8rem;
+  }
+  
+  .empleados-tabla th,
+  .empleados-tabla td {
+    padding: 0.5em 0.7em;
+  }
+  
+  .acciones-botones {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .empleados-tabla {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  .empleados-header h1 {
+    font-size: 1.5rem;
+  }
+} 

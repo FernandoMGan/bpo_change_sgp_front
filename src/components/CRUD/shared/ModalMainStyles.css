@@ -1,0 +1,511 @@
+/* Estilos compartidos para modales principales con buscador */
+
+/* Contenedor principal del modal */
+.suscriptores-container,
+.empleados-container,
+.distritos-container,
+.empresas-container,
+.tareas-container,
+.tipo-clientes-container,
+.categorias-cliente-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+/* Contenido del modal */
+.suscriptores-content,
+.empleados-content,
+.distritos-content,
+.empresas-content,
+.tareas-content,
+.tipo-clientes-content,
+.categorias-cliente-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 1200px;
+  width: 95%;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header del modal */
+.suscriptores-header,
+.empleados-header,
+.distritos-header,
+.empresas-header,
+.tareas-header,
+.tipo-clientes-header,
+.categorias-cliente-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.suscriptores-header h1,
+.empleados-header h1,
+.distritos-header h1,
+.empresas-header h1,
+.tareas-header h1,
+.tipo-clientes-header h1,
+.categorias-cliente-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.cerrar-boton {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.cerrar-boton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Barra de herramientas */
+.suscriptores-herramientas,
+.empleados-herramientas,
+.distritos-herramientas,
+.empresas-herramientas,
+.tareas-herramientas,
+.tipo-clientes-herramientas,
+.categorias-cliente-herramientas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+}
+
+.busqueda-container {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.busqueda-icono {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  font-size: 1.1rem;
+}
+
+.busqueda-input {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.busqueda-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.nuevo-boton {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s;
+}
+
+.nuevo-boton:hover {
+  background: #5a6fd8;
+}
+
+/* Filtros */
+.filtros-container {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  background-color: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.filtro-boton {
+  background: white;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filtro-boton:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.filtro-boton.activo {
+  background: #667eea;
+  border-color: #667eea;
+  color: white;
+}
+
+/* Contenedor de tabla */
+.tabla-container {
+  padding: 24px;
+  max-height: calc(90vh - 280px);
+  overflow-y: auto;
+}
+
+.tabla-seccion {
+  margin-bottom: 24px;
+}
+
+.tabla-titulo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.tabla-inactivos {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.tabla-inactivos .tabla-titulo {
+  color: #6b7280;
+  border-bottom-color: #d1d5db;
+}
+
+/* Tablas */
+.suscriptores-tabla,
+.empleados-tabla,
+.distritos-tabla,
+.empresas-tabla,
+.tareas-tabla,
+.tipo-clientes-tabla,
+.categorias-cliente-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.suscriptores-tabla thead,
+.empleados-tabla thead,
+.distritos-tabla thead,
+.empresas-tabla thead,
+.tareas-tabla thead,
+.tipo-clientes-tabla thead {
+  background-color: #f9fafb;
+}
+
+.suscriptores-tabla th,
+.empleados-tabla th,
+.distritos-tabla th,
+.empresas-tabla th,
+.tareas-tabla th,
+.tipo-clientes-tabla th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.suscriptores-tabla td,
+.empleados-tabla td,
+.distritos-tabla td,
+.empresas-tabla td,
+.tareas-tabla td,
+.tipo-clientes-tabla td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.suscriptores-tabla tbody tr:hover,
+.empleados-tabla tbody tr:hover,
+.distritos-tabla tbody tr:hover,
+.empresas-tabla tbody tr:hover,
+.tareas-tabla tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* Badges de estado */
+.estado-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+  min-width: 80px;
+}
+
+.estado-badge.activo {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.estado-badge.inactivo {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+/* Botones de acción */
+.acciones-botones {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.accion-boton {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.accion-boton.editar {
+  color: #667eea;
+}
+
+.accion-boton.editar:hover {
+  background-color: #eff6ff;
+}
+
+.accion-boton.eliminar {
+  color: #ef4444;
+}
+
+.accion-boton.eliminar:hover {
+  background-color: #fef2f2;
+}
+
+/* Sin resultados */
+.sin-resultados {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b7280;
+}
+
+.sin-resultados p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .suscriptores-content,
+  .empleados-content,
+  .distritos-content,
+  .empresas-content {
+    max-width: 95%;
+  }
+  
+  .suscriptores-tabla,
+  .empleados-tabla,
+  .distritos-tabla,
+  .empresas-tabla {
+    font-size: 0.85rem;
+  }
+  
+  .suscriptores-tabla th,
+  .empleados-tabla th,
+  .distritos-tabla th,
+  .empresas-tabla th,
+  .suscriptores-tabla td,
+  .empleados-tabla td,
+  .distritos-tabla td,
+  .empresas-tabla td {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .suscriptores-header,
+  .empleados-header,
+  .distritos-header,
+  .empresas-header {
+    padding: 16px 20px;
+  }
+  
+  .suscriptores-header h1,
+  .empleados-header h1,
+  .distritos-header h1,
+  .empresas-header h1,
+  .tareas-header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .suscriptores-herramientas,
+  .empleados-herramientas,
+  .distritos-herramientas,
+  .empresas-herramientas,
+  .tareas-herramientas {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 20px;
+  }
+  
+  .busqueda-container {
+    max-width: 100%;
+  }
+  
+  .nuevo-boton {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .filtros-container {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 20px;
+  }
+  
+  .tabla-container {
+    padding: 16px 20px;
+  }
+  
+  .suscriptores-tabla,
+  .empleados-tabla,
+  .distritos-tabla,
+  .empresas-tabla,
+  .tareas-tabla {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  .suscriptores-tabla thead,
+  .empleados-tabla thead,
+  .distritos-tabla thead,
+  .empresas-tabla thead,
+  .tareas-tabla thead {
+    display: none;
+  }
+  
+  .suscriptores-tabla tbody,
+  .empleados-tabla tbody,
+  .distritos-tabla tbody,
+  .empresas-tabla tbody,
+  .tareas-tabla tbody {
+    display: block;
+  }
+  
+  .suscriptores-tabla tr,
+  .empleados-tabla tr,
+  .distritos-tabla tr,
+  .empresas-tabla tr,
+  .tareas-tabla tr {
+    display: block;
+    margin-bottom: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+    background: white;
+  }
+  
+  .suscriptores-tabla td,
+  .empleados-tabla td,
+  .distritos-tabla td,
+  .empresas-tabla td,
+  .tareas-tabla td {
+    display: block;
+    text-align: left;
+    padding: 8px 0;
+    border: none;
+  }
+  
+  .suscriptores-tabla td:before,
+  .empleados-tabla td:before,
+  .distritos-tabla td:before,
+  .empresas-tabla td:before,
+  .tareas-tabla td:before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #374151;
+    margin-right: 8px;
+  }
+  
+  .acciones-botones {
+    justify-content: flex-start;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .suscriptores-header h1,
+  .empleados-header h1,
+  .distritos-header h1 {
+    font-size: 1.1rem;
+  }
+  
+  .busqueda-input,
+  .nuevo-boton {
+    font-size: 1rem;
+    padding: 12px;
+  }
+} 

@@ -1,0 +1,368 @@
+/* Estilos para el modal de tareas */
+@import '../shared/ModalMainStyles.css';
+
+/* Estilos específicos para tareas */
+.tareas-content {
+  max-width: 1200px;
+}
+
+/* Personalizaciones específicas para tareas si son necesarias */
+
+/* Header del modal */
+.tareas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.tareas-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.cerrar-boton {
+  background: rgba(255, 255, 255, 0.1); 
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.cerrar-boton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Barra de herramientas */
+.tareas-herramientas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+}
+
+.busqueda-container {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.busqueda-icono {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  font-size: 1.1rem;
+}
+
+.busqueda-input {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.busqueda-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.nuevo-boton {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 16px;
+}
+
+.nuevo-boton:hover {
+  background: #5a6fd8;
+}
+
+/* Botones de filtro */
+.filtros-container {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+}
+
+.filtro-boton {
+  background: white;
+  border: 1px solid #d1d5db;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #374151;
+}
+
+.filtro-boton:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.filtro-boton.activo {
+  background: #667eea;
+  border-color: #667eea;
+  color: white;
+}
+
+/* Contenedor de tablas */
+.tabla-container {
+  padding: 24px;
+  max-height: calc(90vh - 280px);
+  overflow-y: auto;
+}
+
+.tabla-seccion {
+  margin-bottom: 32px;
+}
+
+.tabla-titulo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.tabla-inactivos {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid #e5e7eb;
+}
+
+/* Tabla */
+.tareas-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.tareas-tabla thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.tareas-tabla th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tareas-tabla td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.tareas-tabla tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* Estado badge */
+.estado-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: white;
+  text-align: center;
+  min-width: 80px;
+  display: inline-block;
+}
+
+/* Botones de acciones */
+.acciones-botones {
+  display: flex;
+  gap: 8px;
+}
+
+.accion-boton {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 1rem;
+}
+
+.accion-boton.editar {
+  color: #667eea;
+}
+
+.accion-boton.editar:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+}
+
+.accion-boton.eliminar {
+  color: #ef4444;
+}
+
+.accion-boton.eliminar:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Sin resultados */
+.sin-resultados {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b7280;
+}
+
+.sin-resultados p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .tareas-content {
+    width: 98%;
+    max-height: 95vh;
+  }
+  
+  .tareas-tabla {
+    font-size: 0.8rem;
+  }
+  
+  .tareas-tabla th,
+  .tareas-tabla td {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tareas-header {
+    padding: 16px 20px;
+  }
+  
+  .tareas-header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .tareas-herramientas {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+    padding: 16px 20px;
+  }
+  
+  .busqueda-container {
+    max-width: none;
+  }
+  
+  .nuevo-boton {
+    margin-left: 0;
+    justify-content: center;
+  }
+  
+  .filtros-container {
+    flex-direction: column;
+    padding: 12px 20px;
+  }
+  
+  .tabla-container {
+    padding: 16px 20px;
+  }
+  
+  .tareas-tabla {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  .tareas-tabla thead,
+  .tareas-tabla tbody,
+  .tareas-tabla tr,
+  .tareas-tabla th,
+  .tareas-tabla td {
+    display: block;
+  }
+  
+  .tareas-tabla thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  .tareas-tabla tr {
+    border: 1px solid #e5e7eb;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    padding: 8px;
+  }
+  
+  .tareas-tabla td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+    text-align: left;
+  }
+  
+  .tareas-tabla td:before {
+    content: attr(data-label);
+    position: absolute;
+    left: 8px;
+    width: 45%;
+    padding-right: 8px;
+    white-space: nowrap;
+    font-weight: 600;
+    color: #374151;
+  }
+  
+  .acciones-botones {
+    justify-content: center;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tareas-header h1 {
+    font-size: 1.1rem;
+  }
+  
+  .busqueda-input,
+  .nuevo-boton {
+    font-size: 1rem;
+    padding: 12px;
+  }
+} 

@@ -1,0 +1,22 @@
+Quiero que tomes la funcionalidad del ABM de distritos que se muestra en la primer imagen ("Gestionar Distritos") y la transformes para que siga exactamente la estructura, estilo y disposición de la segunda imagen (“Gestión de Distritos”). Aquí tienes los puntos clave:
+
+Elimina el modal con cuadro flotante y la barra lateral, dejando la pantalla como una sola vista centralizada.
+
+Coloca la barra de búsqueda arriba, alineada a la izquierda, y el botón "Nuevo Distrito" a la derecha, ambos sobre la tabla.
+
+Usa una tabla de líneas suaves con las siguientes columnas: Nombre, Código Interno, Responsable, Estado y Acciones.
+
+Coloca los datos “Nombre”, “Código Interno” y “Responsable” según los registros actuales.
+
+Elimina o ajusta las columnas "Suscriptor" y cualquier otra columna innecesaria.
+
+Agrega una columna “Estado” con etiquetas destacadas (“ACTIVO”) en color celeste suave, igual que la segunda imagen.
+
+Al final de cada fila, incluye dos botones de acciones: editar (lápiz, fondo amarillo) y borrar (tacho, fondo rojo), tal como en la segunda imagen.
+
+Utiliza una paleta de colores neutra y limpia: fondo blanco o muy claro, líneas suaves y texto oscuro, con botones destacados solo donde corresponde.
+
+No muestres “Total de distritos” ni el botón “Cerrar” en la vista principal.
+
+Adapta toda la maquetación, fuentes y estilos para que coincidan con el diseño de la segunda imagen. El comportamiento y disposición deben ser idénticos.
+

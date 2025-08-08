@@ -1,0 +1,31 @@
+{
+  "usuarios": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "toor",
+      "nombre": "Administrador del Sistema",
+      "rol": "admin",
+      "email": "admin@sistema.com",
+      "activo": true
+    },
+    {
+      "id": "2", 
+      "username": "user",
+      "password": "1234",
+      "nombre": "Usuario Administrativo",
+      "rol": "gerencia",
+      "email": "user@sistema.com",
+      "activo": true
+    },
+    {
+      "id": "3",
+      "username": "operario",
+      "password": "1234", 
+      "nombre": "Operario de Campo",
+      "rol": "usuario",
+      "email": "operario@sistema.com",
+      "activo": true
+    }
+  ]
+} 

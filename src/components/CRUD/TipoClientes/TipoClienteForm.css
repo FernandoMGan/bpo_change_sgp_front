@@ -1,0 +1,27 @@
+/* Estilos para el formulario de tipo de cliente */
+@import '../shared/ModalStyles.css';
+
+/* Estilos específicos para tipos de cliente */
+
+.formulario-tipo-cliente {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.campo-ayuda {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Checkbox específico para tipos de cliente */
+.checkbox-group {
+  margin-bottom: 24px;
+}
+
+.checkbox-label {
+  font-size: 0.9rem;
+}
