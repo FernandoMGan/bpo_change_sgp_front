@@ -120,7 +120,7 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
   return (
     <div className="modal-overlay" onClick={onCancelar}>
       <div className="suscriptor-form-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+        <div className="modal-header BackGroundColorForm">
           <h2>
             {suscriptor ? obtenerTexto('editar_suscriptor') : obtenerTexto('nuevo_suscriptor')}
           </h2>
@@ -130,7 +130,8 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
         </div>
         
         <form onSubmit={manejarEnvio} className="formulario-suscriptor">
-          <div className="form-group">
+          <div className="form-row">
+            <div className="form-group">
             <label htmlFor="nombre">{obtenerTexto('nombre')} *</label>
             <input
               type="text"
@@ -141,9 +142,9 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
               placeholder={obtenerTexto('ingrese_nombre_empresa')}
             />
             {errores.nombre && <span className="error-mensaje">{errores.nombre}</span>}
-          </div>
+            </div>
 
-          <div className="form-group">
+            <div className="form-group">
             <label htmlFor="fantasia">{obtenerTexto('fantasia')} *</label>
             <input
               type="text"
@@ -154,9 +155,11 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
               placeholder={obtenerTexto('ingrese_fantasia')}
             />
             {errores.fantasia && <span className="error-mensaje">{errores.fantasia}</span>}
+            </div>
           </div>
 
-          <div className="form-group">
+          <div className="form-row">
+            <div className="form-group">
             <label htmlFor="email">{obtenerTexto('email')} *</label>
             <input
               type="email"
@@ -167,9 +170,9 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
               placeholder={obtenerTexto('ingrese_email')}
             />
             {errores.email && <span className="error-mensaje">{errores.email}</span>}
-          </div>
+            </div>
 
-          <div className="form-group">
+            <div className="form-group">
             <label htmlFor="telefono_principal">{obtenerTexto('telefono')} *</label>
             <input
               type="tel"
@@ -180,9 +183,11 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
               placeholder={obtenerTexto('ingrese_telefono')}
             />
             {errores.telefono_principal && <span className="error-mensaje">{errores.telefono_principal}</span>}
+            </div>
           </div>
 
-          <div className="form-group">
+          <div className="form-row">
+            <div className="form-group">
             <label htmlFor="cuil_cuit">{obtenerTexto('cuil_cuit')} *</label>
             <input
               type="text"
@@ -193,9 +198,9 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
               placeholder={obtenerTexto('ingrese_cuil_cuit')}
             />
             {errores.cuil_cuit && <span className="error-mensaje">{errores.cuil_cuit}</span>}
-          </div>
+            </div>
 
-          <div className="form-group">
+            <div className="form-group">
             <label htmlFor="estado_suscripcion">{obtenerTexto('estado_suscripcion')} *</label>
             <select
               id="estado_suscripcion"
@@ -211,9 +216,11 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
               ))}
             </select>
             {errores.estado_suscripcion && <span className="error-mensaje">{errores.estado_suscripcion}</span>}
+            </div>
           </div>
 
-          <div className="form-group">
+          <div className="form-row">
+            <div className="form-group">
             <label htmlFor="fecha_suscripcion">{obtenerTexto('fecha_suscripcion')}</label>
             <input
               type="date"
@@ -221,9 +228,9 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
               value={formData.fecha_suscripcion.toISOString().split('T')[0]}
               onChange={(e) => manejarCambio('fecha_suscripcion', new Date(e.target.value))}
             />
-          </div>
+            </div>
 
-          <div className="form-group">
+            <div className="form-group">
             <label htmlFor="fecha_vencimiento">{obtenerTexto('fecha_vencimiento')}</label>
             <input
               type="date"
@@ -231,6 +238,7 @@ const SuscriptorForm: React.FC<SuscriptorFormProps> = ({ suscriptor, onGuardar, 
               value={formData.fecha_vencimiento.toISOString().split('T')[0]}
               onChange={(e) => manejarCambio('fecha_vencimiento', new Date(e.target.value))}
             />
+            </div>
           </div>
 
           <div className="form-actions">

@@ -1,121 +1,107 @@
-/* Estilos compartidos para modales principales con buscador */
+/* Estilos compartidos para modales principales (con búsqueda y tablas) */
 
-/* Contenedor principal del modal */
-.suscriptores-container,
+/* Contenedores principales */
 .empleados-container,
 .distritos-container,
 .empresas-container,
 .tareas-container,
+.suscriptores-container,
 .tipo-clientes-container,
-.categorias-cliente-container {
+.categorias-cliente-container,
+.condiciones-pago-container,
+.estados-cliente-container,
+.estados-proveedor-container {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
-  backdrop-filter: blur(2px);
+  padding: 20px;
 }
 
-/* Contenido del modal */
-.suscriptores-content,
 .empleados-content,
 .distritos-content,
 .empresas-content,
 .tareas-content,
+.suscriptores-content,
 .tipo-clientes-content,
-.categorias-cliente-content {
+.categorias-cliente-content,
+.condiciones-pago-content,
+.estados-cliente-content,
+.estados-proveedor-content {
   background: white;
   border-radius: 12px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  width: 100%;
   max-width: 1200px;
-  width: 95%;
   max-height: 90vh;
   overflow: hidden;
-  animation: modalSlideIn 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
 }
 
-@keyframes modalSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Header del modal */
-.suscriptores-header,
+/* Headers */
 .empleados-header,
 .distritos-header,
 .empresas-header,
 .tareas-header,
+.suscriptores-header,
 .tipo-clientes-header,
-.categorias-cliente-header {
+.categorias-cliente-header,
+.condiciones-pago-header,
+.estados-cliente-header,
+.estados-proveedor-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid #e5e7eb;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  padding: 20px 30px;
+  border-bottom: 1px solid #e1e5e9;
+  background: var(--background-color-titules);
+  color: #ffffff;
 }
 
-.suscriptores-header h1,
 .empleados-header h1,
 .distritos-header h1,
 .empresas-header h1,
 .tareas-header h1,
+.suscriptores-header h1,
 .tipo-clientes-header h1,
-.categorias-cliente-header h1 {
+.categorias-cliente-header h1,
+.condiciones-pago-header h1,
+.estados-cliente-header h1,
+.estados-proveedor-header h1 {
   margin: 0;
-  font-size: 1.5rem;
+  color: #ffffff;
+  font-size: 24px;
   font-weight: 600;
 }
 
-.cerrar-boton {
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: white;
-  font-size: 1.5rem;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 6px;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 40px;
-  min-height: 40px;
-}
-
-.cerrar-boton:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  transform: scale(1.05);
-}
-
-/* Barra de herramientas */
-.suscriptores-herramientas,
+/* Barras de herramientas */
 .empleados-herramientas,
 .distritos-herramientas,
 .empresas-herramientas,
 .tareas-herramientas,
+.suscriptores-herramientas,
 .tipo-clientes-herramientas,
-.categorias-cliente-herramientas {
+.categorias-cliente-herramientas,
+.condiciones-pago-herramientas,
+.estados-cliente-herramientas,
+.estados-proveedor-herramientas {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid #e5e7eb;
-  background-color: #f9fafb;
+  padding: 20px 30px;
+  background: white;
+  border-bottom: 1px solid #e1e5e9;
+  gap: 20px;
 }
 
+/* Contenedor de búsqueda */
 .busqueda-container {
   position: relative;
   flex: 1;
@@ -127,385 +113,456 @@
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #6b7280;
-  font-size: 1.1rem;
+  color: #6c757d;
+  font-size: 16px;
 }
 
 .busqueda-input {
   width: 100%;
-  padding: 10px 12px 10px 40px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  box-sizing: border-box;
+  padding: 12px 12px 12px 40px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+  background: #f8f9fa;
 }
 
 .busqueda-input:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #007bff;
+  background: white;
 }
 
+/* Botón nuevo */
 .nuevo-boton {
-  background: #667eea;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
-  transition: background-color 0.2s;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
 }
 
 .nuevo-boton:hover {
-  background: #5a6fd8;
+  background: #0056b3;
+  transform: translateY(-1px);
 }
 
-/* Filtros */
+/* Contenedor de filtros */
 .filtros-container {
   display: flex;
-  gap: 12px;
-  padding: 16px 24px;
-  background-color: #f9fafb;
-  border-bottom: 1px solid #e5e7eb;
+  gap: 10px;
+  padding: 15px 30px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e1e5e9;
 }
 
 .filtro-boton {
-  background: white;
-  border: 1px solid #d1d5db;
-  color: #374151;
   padding: 8px 16px;
+  border: 2px solid #e1e5e9;
+  background: white;
+  color: #6c757d;
   border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .filtro-boton:hover {
-  border-color: #667eea;
-  color: #667eea;
+  border-color: #007bff;
+  color: #007bff;
 }
 
 .filtro-boton.activo {
-  background: #667eea;
-  border-color: #667eea;
+  background: #007bff;
   color: white;
+  border-color: #007bff;
 }
 
 /* Contenedor de tabla */
 .tabla-container {
-  padding: 24px;
-  max-height: calc(90vh - 280px);
+  flex: 1;
   overflow-y: auto;
+  padding: 20px 30px;
 }
 
 .tabla-seccion {
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 
 .tabla-titulo {
-  font-size: 1.1rem;
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 18px;
   font-weight: 600;
-  color: #374151;
-  margin-bottom: 16px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #e5e7eb;
 }
 
-.tabla-inactivos {
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid #e5e7eb;
-}
-
-.tabla-inactivos .tabla-titulo {
-  color: #6b7280;
-  border-bottom-color: #d1d5db;
-}
-
-/* Tablas */
-.suscriptores-tabla,
+/* Tablas específicas */
 .empleados-tabla,
 .distritos-tabla,
 .empresas-tabla,
 .tareas-tabla,
+.suscriptores-tabla,
 .tipo-clientes-tabla,
-.categorias-cliente-tabla {
+.categorias-cliente-tabla,
+.condiciones-pago-tabla,
+.estados-cliente-tabla,
+.estados-proveedor-tabla {
   width: 100%;
   border-collapse: collapse;
   background: white;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.suscriptores-tabla thead,
 .empleados-tabla thead,
 .distritos-tabla thead,
 .empresas-tabla thead,
 .tareas-tabla thead,
-.tipo-clientes-tabla thead {
-  background-color: #f9fafb;
+.suscriptores-tabla thead,
+.tipo-clientes-tabla thead,
+.categorias-cliente-tabla thead,
+.condiciones-pago-tabla thead,
+.estados-cliente-tabla thead,
+.estados-proveedor-tabla thead {
+  background: #f8f9fa;
 }
 
-.suscriptores-tabla th,
 .empleados-tabla th,
 .distritos-tabla th,
 .empresas-tabla th,
 .tareas-tabla th,
-.tipo-clientes-tabla th {
-  padding: 12px 16px;
+.suscriptores-tabla th,
+.tipo-clientes-tabla th,
+.categorias-cliente-tabla th,
+.condiciones-pago-tabla th,
+.estados-cliente-tabla th,
+.estados-proveedor-tabla th {
+  padding: 15px 12px;
   text-align: left;
   font-weight: 600;
-  color: #374151;
-  font-size: 0.9rem;
-  border-bottom: 1px solid #e5e7eb;
+  color: #333;
+  border-bottom: 2px solid #e1e5e9;
+  font-size: 14px;
 }
 
-.suscriptores-tabla td,
 .empleados-tabla td,
 .distritos-tabla td,
 .empresas-tabla td,
 .tareas-tabla td,
-.tipo-clientes-tabla td {
-  padding: 12px 16px;
-  border-bottom: 1px solid #f3f4f6;
-  font-size: 0.9rem;
-  color: #374151;
+.suscriptores-tabla td,
+.tipo-clientes-tabla td,
+.categorias-cliente-tabla td,
+.condiciones-pago-tabla td,
+.estados-cliente-tabla td,
+.estados-proveedor-tabla td {
+  padding: 12px;
+  border-bottom: 1px solid #e1e5e9;
+  font-size: 14px;
 }
 
-.suscriptores-tabla tbody tr:hover,
 .empleados-tabla tbody tr:hover,
 .distritos-tabla tbody tr:hover,
 .empresas-tabla tbody tr:hover,
-.tareas-tabla tbody tr:hover {
-  background-color: #f9fafb;
+.tareas-tabla tbody tr:hover,
+.suscriptores-tabla tbody tr:hover,
+.tipo-clientes-tabla tbody tr:hover,
+.categorias-cliente-tabla tbody tr:hover,
+.condiciones-pago-tabla tbody tr:hover,
+.estados-cliente-tabla tbody tr:hover,
+.estados-proveedor-tabla tbody tr:hover {
+  background: #f8f9fa;
 }
 
-/* Badges de estado */
-.estado-badge {
-  display: inline-block;
+/* Badges y elementos de texto */
+.nombre-badge,
+.email-badge,
+.telefono-badge,
+.direccion-badge,
+.cargo-badge,
+.departamento-badge,
+.nemotecnico-badge,
+.descripcion-texto,
+.estado-badge,
+.orden-badge,
+.estado-final-badge {
   padding: 4px 8px;
-  border-radius: 12px;
-  font-size: 0.8rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.nombre-badge {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.email-badge {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.telefono-badge {
+  background: #e8f5e8;
+  color: #388e3c;
+}
+
+.direccion-badge {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.cargo-badge {
+  background: #fce4ec;
+  color: #c2185b;
+}
+
+.departamento-badge {
+  background: #e0f2f1;
+  color: #00695c;
+}
+
+.nemotecnico-badge {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.descripcion-texto {
+  color: #333;
   font-weight: 500;
-  text-align: center;
-  min-width: 80px;
 }
 
 .estado-badge.activo {
-  background-color: #dcfce7;
-  color: #166534;
+  background: #e8f5e8;
+  color: #388e3c;
 }
 
 .estado-badge.inactivo {
-  background-color: #fef2f2;
-  color: #dc2626;
+  background: #ffebee;
+  color: #d32f2f;
 }
 
-/* Botones de acción */
+.orden-badge {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.estado-final-badge.final {
+  background: #e8f5e8;
+  color: #388e3c;
+}
+
+.estado-final-badge.no-final {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+/* Botones de acciones */
 .acciones-botones {
   display: flex;
   gap: 8px;
-  justify-content: flex-end;
 }
 
 .accion-boton {
-  background: none;
-  border: none;
   padding: 6px;
+  border: none;
   border-radius: 4px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 14px;
 }
 
 .accion-boton.editar {
-  color: #667eea;
+  background: #fff3e0;
+  color: #f57c00;
 }
 
 .accion-boton.editar:hover {
-  background-color: #eff6ff;
+  background: #ffe0b2;
+  transform: scale(1.1);
 }
 
 .accion-boton.eliminar {
-  color: #ef4444;
+  background: #ffebee;
+  color: #d32f2f;
 }
 
 .accion-boton.eliminar:hover {
-  background-color: #fef2f2;
+  background: #ffcdd2;
+  transform: scale(1.1);
 }
 
-/* Sin resultados */
+/* Estados sin resultados */
 .sin-resultados {
   text-align: center;
   padding: 40px 20px;
-  color: #6b7280;
+  color: #6c757d;
+  font-style: italic;
 }
 
-.sin-resultados p {
-  font-size: 1rem;
-  margin: 0;
+/* Secciones de tablas inactivas/finales */
+.tabla-inactivos,
+.tabla-finales {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #e1e5e9;
+}
+
+/* Botón cerrar */
+.cerrar-boton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.cerrar-boton:hover {
+  background: #f8f9fa;
+  color: #333;
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
-  .suscriptores-content,
+@media (max-width: 768px) {
+  .empleados-container,
+  .distritos-container,
+  .empresas-container,
+  .tareas-container,
+  .suscriptores-container,
+  .tipo-clientes-container,
+  .categorias-cliente-container,
+  .condiciones-pago-container,
+  .estados-cliente-container,
+  .estados-proveedor-container {
+    padding: 10px;
+  }
+  
   .empleados-content,
   .distritos-content,
-  .empresas-content {
-    max-width: 95%;
+  .empresas-content,
+  .tareas-content,
+  .suscriptores-content,
+  .tipo-clientes-content,
+  .categorias-cliente-content,
+  .condiciones-pago-content,
+  .estados-cliente-content,
+  .estados-proveedor-content {
+    max-height: 95vh;
   }
   
-  .suscriptores-tabla,
-  .empleados-tabla,
-  .distritos-tabla,
-  .empresas-tabla {
-    font-size: 0.85rem;
-  }
-  
-  .suscriptores-tabla th,
-  .empleados-tabla th,
-  .distritos-tabla th,
-  .empresas-tabla th,
-  .suscriptores-tabla td,
-  .empleados-tabla td,
-  .distritos-tabla td,
-  .empresas-tabla td {
-    padding: 8px 12px;
-  }
-}
-
-@media (max-width: 768px) {
-  .suscriptores-header,
   .empleados-header,
   .distritos-header,
-  .empresas-header {
-    padding: 16px 20px;
+  .empresas-header,
+  .tareas-header,
+  .suscriptores-header,
+  .tipo-clientes-header,
+  .categorias-cliente-header,
+  .condiciones-pago-header,
+  .estados-cliente-header,
+  .estados-proveedor-header {
+    padding: 15px 20px;
   }
   
-  .suscriptores-header h1,
   .empleados-header h1,
   .distritos-header h1,
   .empresas-header h1,
-  .tareas-header h1 {
-    font-size: 1.25rem;
+  .tareas-header h1,
+  .suscriptores-header h1,
+  .tipo-clientes-header h1,
+  .categorias-cliente-header h1,
+  .condiciones-pago-header h1,
+  .estados-cliente-header h1,
+  .estados-proveedor-header h1 {
+    font-size: 20px;
   }
   
-  .suscriptores-herramientas,
   .empleados-herramientas,
   .distritos-herramientas,
   .empresas-herramientas,
-  .tareas-herramientas {
+  .tareas-herramientas,
+  .suscriptores-herramientas,
+  .tipo-clientes-herramientas,
+  .categorias-cliente-herramientas,
+  .condiciones-pago-herramientas,
+  .estados-cliente-herramientas,
+  .estados-proveedor-herramientas {
     flex-direction: column;
-    gap: 16px;
-    padding: 16px 20px;
+    gap: 15px;
+    padding: 15px 20px;
   }
   
   .busqueda-container {
-    max-width: 100%;
-  }
-  
-  .nuevo-boton {
+    max-width: none;
     width: 100%;
-    justify-content: center;
   }
   
   .filtros-container {
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px 20px;
+    padding: 10px 20px;
   }
   
   .tabla-container {
-    padding: 16px 20px;
+    padding: 15px 20px;
   }
   
-  .suscriptores-tabla,
   .empleados-tabla,
   .distritos-tabla,
   .empresas-tabla,
-  .tareas-tabla {
-    display: block;
-    overflow-x: auto;
+  .tareas-tabla,
+  .suscriptores-tabla,
+  .tipo-clientes-tabla,
+  .categorias-cliente-tabla,
+  .condiciones-pago-tabla,
+  .estados-cliente-tabla,
+  .estados-proveedor-tabla {
+    font-size: 12px;
   }
   
-  .suscriptores-tabla thead,
-  .empleados-tabla thead,
-  .distritos-tabla thead,
-  .empresas-tabla thead,
-  .tareas-tabla thead {
-    display: none;
-  }
-  
-  .suscriptores-tabla tbody,
-  .empleados-tabla tbody,
-  .distritos-tabla tbody,
-  .empresas-tabla tbody,
-  .tareas-tabla tbody {
-    display: block;
-  }
-  
-  .suscriptores-tabla tr,
-  .empleados-tabla tr,
-  .distritos-tabla tr,
-  .empresas-tabla tr,
-  .tareas-tabla tr {
-    display: block;
-    margin-bottom: 16px;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 12px;
-    background: white;
-  }
-  
-  .suscriptores-tabla td,
+  .empleados-tabla th,
   .empleados-tabla td,
+  .distritos-tabla th,
   .distritos-tabla td,
+  .empresas-tabla th,
   .empresas-tabla td,
-  .tareas-tabla td {
-    display: block;
-    text-align: left;
-    padding: 8px 0;
-    border: none;
-  }
-  
-  .suscriptores-tabla td:before,
-  .empleados-tabla td:before,
-  .distritos-tabla td:before,
-  .empresas-tabla td:before,
-  .tareas-tabla td:before {
-    content: attr(data-label) ": ";
-    font-weight: 600;
-    color: #374151;
-    margin-right: 8px;
-  }
-  
-  .acciones-botones {
-    justify-content: flex-start;
-    margin-top: 12px;
-  }
-}
-
-@media (max-width: 480px) {
-  .suscriptores-header h1,
-  .empleados-header h1,
-  .distritos-header h1 {
-    font-size: 1.1rem;
-  }
-  
-  .busqueda-input,
-  .nuevo-boton {
-    font-size: 1rem;
-    padding: 12px;
+  .tareas-tabla th,
+  .tareas-tabla td,
+  .suscriptores-tabla th,
+  .suscriptores-tabla td,
+  .tipo-clientes-tabla th,
+  .tipo-clientes-tabla td,
+  .categorias-cliente-tabla th,
+  .categorias-cliente-tabla td,
+  .condiciones-pago-tabla th,
+  .condiciones-pago-tabla td,
+  .estados-cliente-tabla th,
+  .estados-cliente-tabla td,
+  .estados-proveedor-tabla th,
+  .estados-proveedor-tabla td {
+    padding: 8px 6px;
   }
 } 
+
+/* Agregar clases para rubros de cliente */
+.rubros-cliente-container { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0, 0, 0, 0.5); display:flex; justify-content:center; align-items:center; z-index:1000; padding:20px; }
+.rubros-cliente-content { background:white; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,.1); width:100%; max-width:1200px; max-height:90vh; overflow:hidden; display:flex; flex-direction:column; }
+.rubros-cliente-header { display:flex; justify-content:space-between; align-items:center; padding:20px 30px; border-bottom:1px solid #e1e5e9; background:#f8f9fa; }
+.rubros-cliente-header h1 { margin:0; color:#333; font-size:24px; font-weight:600; }
+.rubros-cliente-herramientas { display:flex; justify-content:space-between; align-items:center; padding:20px 30px; background:white; border-bottom:1px solid #e1e5e9; gap:20px; }
+.rubros-cliente-tabla { width:100%; border-collapse:collapse; background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.1); }
+.rubros-cliente-tabla thead { background:#f8f9fa; }
+.rubros-cliente-tabla th { padding:15px 12px; text-align:left; font-weight:600; color:#333; border-bottom:2px solid #e1e5e9; font-size:14px; }
+.rubros-cliente-tabla td { padding:12px; border-bottom:1px solid #e1e5e9; font-size:14px; } 

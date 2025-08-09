@@ -4,255 +4,544 @@
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
-  backdrop-filter: blur(2px);
+  padding: 20px;
 }
 
-/* Clase base para todos los modales de formularios */
-.suscriptor-form-modal,
+/* Estilos compartidos para headers de formularios con gradiente */
+.modal-header {
+  background: var(--background-color-form);
+  color: white;
+  padding: 20px;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cerrar-boton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.cerrar-boton:hover {
+  background: #f8f9fa;
+  color: #333;
+}
+
+/* Estilos para formularios específicos */
 .empleado-form-modal,
 .distrito-form-modal,
 .empresa-form-modal,
 .tarea-form-modal,
 .tipo-cliente-form-modal,
-.categoria-cliente-form-modal {
+.categoria-cliente-form-modal,
+.condicion-pago-form-modal,
+.estado-cliente-form-modal,
+.estado-proveedor-form-modal,
+.suscriptor-form-modal {
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   max-width: 600px;
-  width: 95%;
+  width: 90%;
   max-height: 90vh;
-  overflow: hidden;
-  animation: modalSlideIn 0.3s ease-out;
+  overflow-y: auto;
+  position: relative;
 }
 
-@keyframes modalSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Header del modal */
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid #e5e7eb;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-}
-
-.modal-header h2 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.cerrar-boton {
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: white;
-  font-size: 1.5rem;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 6px;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 40px;
-  min-height: 40px;
-}
-
-.cerrar-boton:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  transform: scale(1.05);
-}
-
-/* Formulario base */
-.formulario-suscriptor,
 .formulario-empleado,
 .formulario-distrito,
 .formulario-empresa,
+.formulario-tarea,
 .formulario-tipo-cliente,
-.formulario-categoria-cliente {
-  padding: 24px;
-  max-height: calc(90vh - 140px);
-  overflow-y: auto;
+.formulario-categoria-cliente,
+.formulario-condicion-pago,
+.formulario-estado-cliente,
+.formulario-estado-proveedor,
+.formulario-suscriptor {
+  padding: 20px;
 }
 
-.form-group {
+.formulario-empleado .form-row,
+.formulario-distrito .form-row,
+.formulario-empresa .form-row,
+.formulario-tarea .form-row,
+.formulario-tipo-cliente .form-row,
+.formulario-categoria-cliente .form-row,
+.formulario-condicion-pago .form-row,
+.formulario-estado-cliente .form-row,
+.formulario-estado-proveedor .form-row,
+.formulario-suscriptor .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
   margin-bottom: 20px;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 500;
-  color: #374151;
-  font-size: 0.9rem;
+.formulario-empleado .form-group,
+.formulario-distrito .form-group,
+.formulario-empresa .form-group,
+.formulario-tarea .form-group,
+.formulario-tipo-cliente .form-group,
+.formulario-categoria-cliente .form-group,
+.formulario-condicion-pago .form-group,
+.formulario-estado-cliente .form-group,
+.formulario-estado-proveedor .form-group,
+.formulario-suscriptor .form-group {
+  display: flex;
+  flex-direction: column;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+.formulario-empleado label,
+.formulario-distrito label,
+.formulario-empresa label,
+.formulario-tarea label,
+.formulario-tipo-cliente label,
+.formulario-categoria-cliente label,
+.formulario-condicion-pago label,
+.formulario-estado-cliente label,
+.formulario-estado-proveedor label,
+.formulario-suscriptor label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.formulario-empleado input[type="text"],
+.formulario-empleado input[type="email"],
+.formulario-empleado input[type="number"],
+.formulario-empleado input[type="tel"],
+.formulario-distrito input[type="text"],
+.formulario-empresa input[type="text"],
+.formulario-empresa input[type="email"],
+.formulario-empresa input[type="tel"],
+.formulario-empresa textarea,
+.formulario-tarea input[type="text"],
+.formulario-tarea input[type="date"],
+.formulario-tarea textarea,
+.formulario-tipo-cliente input[type="text"],
+.formulario-tipo-cliente textarea,
+.formulario-categoria-cliente input[type="text"],
+.formulario-categoria-cliente input[type="number"],
+.formulario-categoria-cliente textarea,
+.formulario-condicion-pago input[type="text"],
+.formulario-condicion-pago input[type="number"],
+.formulario-estado-cliente input[type="text"],
+.formulario-estado-cliente input[type="number"],
+.formulario-estado-cliente textarea,
+.formulario-estado-proveedor input[type="text"],
+.formulario-estado-proveedor input[type="number"],
+.formulario-estado-proveedor textarea,
+.formulario-suscriptor input[type="email"],
+.formulario-suscriptor input[type="text"],
+.formulario-suscriptor input[type="tel"],
+.formulario-suscriptor input[type="date"] {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
   box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+  background: #f8f9fa;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+.formulario-empleado input[type="text"]:focus,
+.formulario-empleado input[type="email"]:focus,
+.formulario-empleado input[type="number"]:focus,
+.formulario-empleado input[type="tel"]:focus,
+.formulario-distrito input[type="text"]:focus,
+.formulario-empresa input[type="text"]:focus,
+.formulario-empresa input[type="email"]:focus,
+.formulario-empresa input[type="tel"]:focus,
+.formulario-empresa textarea:focus,
+.formulario-tarea input[type="text"]:focus,
+.formulario-tarea input[type="date"]:focus,
+.formulario-tarea textarea:focus,
+.formulario-tipo-cliente input[type="text"]:focus,
+.formulario-tipo-cliente textarea:focus,
+.formulario-categoria-cliente input[type="text"]:focus,
+.formulario-categoria-cliente input[type="number"]:focus,
+.formulario-categoria-cliente textarea:focus,
+.formulario-condicion-pago input[type="text"]:focus,
+.formulario-condicion-pago input[type="number"]:focus,
+.formulario-estado-cliente input[type="text"]:focus,
+.formulario-estado-cliente input[type="number"]:focus,
+.formulario-estado-cliente textarea:focus,
+.formulario-estado-proveedor input[type="text"]:focus,
+.formulario-estado-proveedor input[type="number"]:focus,
+.formulario-estado-proveedor textarea:focus,
+.formulario-suscriptor input[type="email"]:focus,
+.formulario-suscriptor input[type="text"]:focus,
+.formulario-suscriptor input[type="tel"]:focus,
+.formulario-suscriptor input[type="date"]:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #007bff;
+  background: white;
 }
 
-.form-group input.error,
-.form-group select.error {
-  border-color: #ef4444;
+/* Alinear selects de Empleado con inputs (altura y formato) */
+.formulario-empleado select,
+.formulario-tarea select,
+.formulario-distrito select,
+.formulario-suscriptor select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #f8f9fa;
+  transition: border-color 0.3s ease;
 }
 
-.form-group input.error:focus,
-.form-group select.error:focus {
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+.formulario-empleado select:focus,
+.formulario-tarea select:focus,
+.formulario-distrito select:focus,
+.formulario-suscriptor select:focus {
+  outline: none;
+  border-color: #007bff;
+  background: #ffffff;
 }
 
-.form-group textarea {
-  resize: vertical;
-  min-height: 80px;
+.formulario-empleado input.error,
+.formulario-distrito input.error,
+.formulario-empresa input.error,
+.formulario-tarea input.error,
+.formulario-tarea textarea.error,
+.formulario-tipo-cliente input.error,
+.formulario-categoria-cliente input.error,
+.formulario-condicion-pago input.error,
+.formulario-condicion-pago textarea.error,
+.formulario-estado-cliente input.error,
+.formulario-estado-cliente textarea.error,
+.formulario-estado-proveedor input.error,
+.formulario-estado-proveedor textarea.error,
+.formulario-suscriptor input.error,
+.formulario-suscriptor textarea.error {
+  border-color: #dc3545;
+  background: #fff5f5;
 }
 
-.error-mensaje {
-  color: #ef4444;
-  font-size: 0.8rem;
+.formulario-empleado .error-mensaje,
+.formulario-distrito .error-mensaje,
+.formulario-empresa .error-mensaje,
+.formulario-tarea .error-mensaje,
+.formulario-tipo-cliente .error-mensaje,
+.formulario-categoria-cliente .error-mensaje,
+.formulario-condicion-pago .error-mensaje,
+.formulario-estado-cliente .error-mensaje,
+.formulario-estado-proveedor .error-mensaje,
+.formulario-suscriptor .error-mensaje {
+  color: #dc3545;
+  font-size: 12px;
   margin-top: 4px;
-  display: block;
+  font-weight: 500;
 }
 
-/* Checkbox personalizado */
-.checkbox-group {
-  margin-top: 1rem;
+.formulario-empleado .campo-ayuda,
+.formulario-distrito .campo-ayuda,
+.formulario-empresa .campo-ayuda,
+.formulario-tarea .campo-ayuda,
+.formulario-tipo-cliente .campo-ayuda,
+.formulario-categoria-cliente .campo-ayuda,
+.formulario-condicion-pago .campo-ayuda,
+.formulario-estado-cliente .campo-ayuda,
+.formulario-estado-proveedor .campo-ayuda {
+  color: #6c757d;
+  font-size: 12px;
+  margin-top: 4px;
+  font-style: italic;
 }
 
-.checkbox-label {
+.formulario-empleado .checkbox-group,
+.formulario-distrito .checkbox-group,
+.formulario-empresa .checkbox-group,
+.formulario-tarea .checkbox-group,
+.formulario-tipo-cliente .checkbox-group,
+.formulario-categoria-cliente .checkbox-group,
+.formulario-condicion-pago .checkbox-group,
+.formulario-estado-cliente .checkbox-group,
+.formulario-estado-proveedor .checkbox-group {
+  margin: 20px 0;
+}
+
+.formulario-empleado .checkbox-label,
+.formulario-distrito .checkbox-label,
+.formulario-empresa .checkbox-label,
+.formulario-tarea .checkbox-label,
+.formulario-tipo-cliente .checkbox-label,
+.formulario-categoria-cliente .checkbox-label,
+.formulario-condicion-pago .checkbox-label,
+.formulario-estado-cliente .checkbox-label,
+.formulario-estado-proveedor .checkbox-label {
   display: flex;
   align-items: center;
+  gap: 10px;
   cursor: pointer;
   font-weight: 500;
-  color: #374151;
+  color: #333;
 }
 
-.checkbox-label input[type="checkbox"] {
-  width: auto;
-  margin-right: 0.5rem;
-  accent-color: #667eea;
+.formulario-empleado .checkbox-label input[type="checkbox"],
+.formulario-distrito .checkbox-label input[type="checkbox"],
+.formulario-empresa .checkbox-label input[type="checkbox"],
+.formulario-tarea .checkbox-label input[type="checkbox"],
+.formulario-tipo-cliente .checkbox-label input[type="checkbox"],
+.formulario-categoria-cliente .checkbox-label input[type="checkbox"],
+.formulario-condicion-pago .checkbox-label input[type="checkbox"],
+.formulario-estado-cliente .checkbox-label input[type="checkbox"],
+.formulario-estado-proveedor .checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #007bff;
+  cursor: pointer;
 }
 
-/* Acciones del formulario */
-.form-actions {
+.formulario-empleado .form-actions,
+.formulario-distrito .form-actions,
+.formulario-empresa .form-actions,
+.formulario-tarea .form-actions,
+.formulario-tipo-cliente .form-actions,
+.formulario-categoria-cliente .form-actions,
+.formulario-condicion-pago .form-actions,
+.formulario-estado-cliente .form-actions,
+.formulario-estado-proveedor .form-actions,
+.formulario-suscriptor .form-actions {
   display: flex;
+  gap: 15px;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
+  margin-top: 30px;
   padding-top: 20px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #e1e5e9;
 }
 
-.btn-primary,
-.btn-secondary {
-  padding: 10px 20px;
+.formulario-empleado .btn-primary,
+.formulario-empleado .btn-secondary,
+.formulario-distrito .btn-primary,
+.formulario-distrito .btn-secondary,
+.formulario-empresa .btn-primary,
+.formulario-empresa .btn-secondary,
+.formulario-tarea .btn-primary,
+.formulario-tarea .btn-secondary,
+.formulario-tipo-cliente .btn-primary,
+.formulario-tipo-cliente .btn-secondary,
+.formulario-categoria-cliente .btn-primary,
+.formulario-categoria-cliente .btn-secondary,
+.formulario-condicion-pago .btn-primary,
+.formulario-condicion-pago .btn-secondary,
+.formulario-estado-cliente .btn-primary,
+.formulario-estado-cliente .btn-secondary,
+.formulario-estado-proveedor .btn-primary,
+.formulario-estado-proveedor .btn-secondary,
+.formulario-suscriptor .btn-primary,
+.formulario-suscriptor .btn-secondary {
+  padding: 12px 24px;
   border: none;
   border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  transition: all 0.3s ease;
+  font-size: 14px;
 }
 
-.btn-primary {
-  background: #667eea;
+.formulario-empleado .btn-primary,
+.formulario-distrito .btn-primary,
+.formulario-empresa .btn-primary,
+.formulario-tarea .btn-primary,
+.formulario-tipo-cliente .btn-primary,
+.formulario-categoria-cliente .btn-primary,
+.formulario-condicion-pago .btn-primary,
+.formulario-estado-cliente .btn-primary,
+.formulario-estado-proveedor .btn-primary,
+.formulario-suscriptor .btn-primary {
+  background: #007bff;
   color: white;
 }
 
-.btn-primary:hover {
-  background: #5a6fd8;
+.formulario-empleado .btn-primary:hover,
+.formulario-distrito .btn-primary:hover,
+.formulario-empresa .btn-primary:hover,
+.formulario-tarea .btn-primary:hover,
+.formulario-tipo-cliente .btn-primary:hover,
+.formulario-categoria-cliente .btn-primary:hover,
+.formulario-condicion-pago .btn-primary:hover,
+.formulario-estado-cliente .btn-primary:hover,
+.formulario-estado-proveedor .btn-primary:hover,
+.formulario-suscriptor .btn-primary:hover {
+  background: #0056b3;
+  transform: translateY(-1px);
 }
 
-.btn-secondary {
-  background: #6b7280;
+.formulario-empleado .btn-secondary,
+.formulario-distrito .btn-secondary,
+.formulario-empresa .btn-secondary,
+.formulario-tarea .btn-secondary,
+.formulario-tipo-cliente .btn-secondary,
+.formulario-categoria-cliente .btn-secondary,
+.formulario-condicion-pago .btn-secondary,
+.formulario-estado-cliente .btn-secondary,
+.formulario-estado-proveedor .btn-secondary,
+.formulario-suscriptor .btn-secondary {
+  background: #6c757d;
   color: white;
 }
 
-.btn-secondary:hover {
-  background: #4b5563;
+.formulario-empleado .btn-secondary:hover,
+.formulario-distrito .btn-secondary:hover,
+.formulario-empresa .btn-secondary:hover,
+.formulario-tarea .btn-secondary:hover,
+.formulario-tipo-cliente .btn-secondary:hover,
+.formulario-categoria-cliente .btn-secondary:hover,
+.formulario-condicion-pago .btn-secondary:hover,
+.formulario-estado-cliente .btn-secondary:hover,
+.formulario-estado-proveedor .btn-secondary:hover,
+.formulario-suscriptor .btn-secondary:hover {
+  background: #545b62;
+  transform: translateY(-1px);
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .suscriptor-form-modal,
-  .empleado-form-modal,
-  .distrito-form-modal,
-  .empresa-form-modal,
-  .tipo-cliente-form-modal,
-  .categoria-cliente-form-modal {
-    width: 98%;
-    max-height: 95vh;
+  .formulario-empleado .form-row,
+  .formulario-distrito .form-row,
+  .formulario-empresa .form-row,
+  .formulario-tarea .form-row,
+  .formulario-tipo-cliente .form-row,
+  .formulario-categoria-cliente .form-row,
+  .formulario-condicion-pago .form-row,
+  .formulario-estado-cliente .form-row,
+  .formulario-estado-proveedor .form-row,
+  .formulario-suscriptor .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
   
-  .modal-header {
-    padding: 16px 20px;
-  }
-  
-  .formulario-suscriptor,
-  .formulario-empleado,
-  .formulario-distrito,
-  .formulario-empresa,
-  .formulario-tipo-cliente,
-  .formulario-categoria-cliente {
-    padding: 20px;
-  }
-  
-  .form-actions {
+  .formulario-empleado .form-actions,
+  .formulario-distrito .form-actions,
+  .formulario-empresa .form-actions,
+  .formulario-tarea .form-actions,
+  .formulario-tipo-cliente .form-actions,
+  .formulario-categoria-cliente .form-actions,
+  .formulario-condicion-pago .form-actions,
+  .formulario-estado-cliente .form-actions,
+  .formulario-estado-proveedor .form-actions {
     flex-direction: column;
   }
   
-  .btn-primary,
-  .btn-secondary {
-    width: 100%;
-    justify-content: center;
+  .empleado-form-modal,
+  .distrito-form-modal,
+  .empresa-form-modal,
+  .tarea-form-modal,
+  .tipo-cliente-form-modal,
+  .categoria-cliente-form-modal,
+  .condicion-pago-form-modal,
+  .estado-cliente-form-modal,
+  .estado-proveedor-form-modal {
+    width: 95%;
+    margin: 10px;
   }
+} 
+
+/* Añadir rubro-cliente a los formularios compartidos */
+.formulario-rubro-cliente .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.formulario-rubro-cliente .form-group { display: flex; flex-direction: column; }
+.formulario-rubro-cliente label { font-weight: 600; color: #333; margin-bottom: 8px; font-size: 14px; }
+.formulario-rubro-cliente input[type="text"] { padding: 12px; border: 2px solid #e1e5e9; border-radius: 6px; font-size: 14px; transition: border-color .3s ease; background: #f8f9fa; }
+.formulario-rubro-cliente input[type="text"]:focus { outline: none; border-color: #007bff; background: white; }
+.formulario-rubro-cliente input.error { border-color: #dc3545; background: #fff5f5; }
+.formulario-rubro-cliente .error-mensaje { color: #dc3545; font-size: 12px; margin-top: 4px; font-weight: 500; }
+.formulario-rubro-cliente .campo-ayuda { color: #6c757d; font-size: 12px; margin-top: 4px; font-style: italic; }
+.formulario-rubro-cliente .checkbox-group { margin: 20px 0; }
+.formulario-rubro-cliente .checkbox-label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; color: #333; }
+.formulario-rubro-cliente .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: #007bff; cursor: pointer; }
+.formulario-rubro-cliente .form-actions { display: flex; gap: 15px; justify-content: flex-end; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e1e5e9; }
+.formulario-rubro-cliente .btn-primary, .formulario-rubro-cliente .btn-secondary { padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all .3s ease; font-size: 14px; }
+.formulario-rubro-cliente .btn-primary { background: #007bff; color: white; }
+.formulario-rubro-cliente .btn-primary:hover { background: #0056b3; transform: translateY(-1px); }
+.formulario-rubro-cliente .btn-secondary { background: #6c757d; color: white; }
+.formulario-rubro-cliente .btn-secondary:hover { background: #545b62; transform: translateY(-1px); }
+@media (max-width:768px){ .formulario-rubro-cliente .form-row { grid-template-columns: 1fr; gap: 15px; } } 
+
+/* Aplicar el gradiente a todos los formularios específicos */
+.rubro-cliente-form-modal .modal-header,
+.estado-cliente-form-modal .modal-header,
+.estado-proveedor-form-modal .modal-header,
+.condicion-pago-form-modal .modal-header,
+.categoria-cliente-form-modal .modal-header,
+.tipo-cliente-form-modal .modal-header,
+.empleado-form-modal .modal-header,
+.distrito-form-modal .modal-header,
+.empresa-form-modal .modal-header,
+.tarea-form-modal .modal-header,
+.suscriptor-form-modal .modal-header {
+  background: var(--background-color-form);
+  color: white;
+  border-radius: 8px 8px 0 0;
 }
 
-@media (max-width: 480px) {
-  .modal-header h2 {
-    font-size: 1.1rem;
-  }
-  
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    font-size: 1rem;
-    padding: 12px;
-  }
+.rubro-cliente-form-modal .modal-header h2,
+.estado-cliente-form-modal .modal-header h2,
+.estado-proveedor-form-modal .modal-header h2,
+.condicion-pago-form-modal .modal-header h2,
+.categoria-cliente-form-modal .modal-header h2,
+.tipo-cliente-form-modal .modal-header h2,
+.empleado-form-modal .modal-header h2,
+.distrito-form-modal .modal-header h2,
+.empresa-form-modal .modal-header h2,
+.tarea-form-modal .modal-header h2,
+.suscriptor-form-modal .modal-header h2 {
+  color: white;
+}
+
+.rubro-cliente-form-modal .modal-header .cerrar-boton,
+.estado-cliente-form-modal .modal-header .cerrar-boton,
+.estado-proveedor-form-modal .modal-header .cerrar-boton,
+.condicion-pago-form-modal .modal-header .cerrar-boton,
+.categoria-cliente-form-modal .modal-header .cerrar-boton,
+.tipo-cliente-form-modal .modal-header .cerrar-boton,
+.empleado-form-modal .modal-header .cerrar-boton,
+.distrito-form-modal .modal-header .cerrar-boton,
+.empresa-form-modal .modal-header .cerrar-boton,
+.tarea-form-modal .modal-header .cerrar-boton,
+.suscriptor-form-modal .modal-header .cerrar-boton {
+  color: white;
+}
+
+.rubro-cliente-form-modal .modal-header .cerrar-boton:hover,
+.estado-cliente-form-modal .modal-header .cerrar-boton:hover,
+.estado-proveedor-form-modal .modal-header .cerrar-boton:hover,
+.condicion-pago-form-modal .modal-header .cerrar-boton:hover,
+.categoria-cliente-form-modal .modal-header .cerrar-boton:hover,
+.tipo-cliente-form-modal .modal-header .cerrar-boton:hover,
+.empleado-form-modal .modal-header .cerrar-boton:hover,
+.distrito-form-modal .modal-header .cerrar-boton:hover,
+.empresa-form-modal .modal-header .cerrar-boton:hover,
+.tarea-form-modal .modal-header .cerrar-boton:hover,
+.suscriptor-form-modal .modal-header .cerrar-boton:hover {
+  background: rgba(255, 255, 255, 0.2);
 } 

@@ -15,6 +15,7 @@ interface Tarea {
   empleado_asignado: string;
   distrito_id: string;
   observaciones: string;
+  activo: boolean;
 }
 
 interface TareasModalProps {
@@ -27,6 +28,7 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
   const [busqueda, setBusqueda] = useState('');
   const [filtroEstado, setFiltroEstado] = useState<string>('todas');
   const [filtroPrioridad, setFiltroPrioridad] = useState<string>('todas');
+  const [mostrarInactivos, setMostrarInactivos] = useState(false);
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [tareaEditando, setTareaEditando] = useState<Tarea | null>(null);
   const { obtenerTexto } = usarTiendaIdioma();
@@ -43,7 +45,8 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
       fecha_vencimiento: '2024-01-25',
       empleado_asignado: 'juan-perez',
       distrito_id: 'distrito-norte',
-      observaciones: 'Revisar tableros principales'
+      observaciones: 'Revisar tableros principales',
+      activo: true
     },
     {
       id: '2',
@@ -55,7 +58,8 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
       fecha_vencimiento: '2024-01-30',
       empleado_asignado: 'maria-gonzalez',
       distrito_id: 'distrito-sur',
-      observaciones: ''
+      observaciones: '',
+      activo: true
     },
     {
       id: '3',
@@ -67,7 +71,8 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
       fecha_vencimiento: '2024-01-15',
       empleado_asignado: 'carlos-rodriguez',
       distrito_id: 'distrito-centro',
-      observaciones: 'Completado exitosamente'
+      observaciones: 'Completado exitosamente',
+      activo: false
     },
     {
       id: '4',
@@ -79,7 +84,8 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
       fecha_vencimiento: '2024-01-12',
       empleado_asignado: 'ana-martinez',
       distrito_id: 'distrito-norte',
-      observaciones: 'Cancelada por cambio de prioridades'
+      observaciones: 'Cancelada por cambio de prioridades',
+      activo: false
     },
     {
       id: '5',
@@ -91,7 +97,8 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
       fecha_vencimiento: '2024-02-01',
       empleado_asignado: 'juan-perez',
       distrito_id: 'distrito-sur',
-      observaciones: 'En progreso, 60% completado'
+      observaciones: 'En progreso, 60% completado',
+      activo: true
     }
   ];
 
@@ -100,23 +107,20 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
     setTareas(datosEjemplo);
   }, []);
 
-  // Función para filtrar tareas
-  const filtrarTareas = () => {
-    return tareas.filter(tarea => {
-      const coincideBusqueda = 
-        tarea.titulo.toLowerCase().includes(busqueda.toLowerCase()) ||
-        tarea.descripcion.toLowerCase().includes(busqueda.toLowerCase()) ||
-        tarea.empleado_asignado.toLowerCase().includes(busqueda.toLowerCase()) ||
-        tarea.distrito_id.toLowerCase().includes(busqueda.toLowerCase());
-      
-      const coincideEstado = filtroEstado === 'todas' || tarea.estado === filtroEstado;
-      const coincidePrioridad = filtroPrioridad === 'todas' || tarea.prioridad === filtroPrioridad;
-      
-      return coincideBusqueda && coincideEstado && coincidePrioridad;
-    });
+  // Helpers de filtrado y splits de activas/inactivas
+  const cumpleFiltrosBasicos = (tarea: Tarea) => {
+    const coincideBusqueda = 
+      tarea.titulo.toLowerCase().includes(busqueda.toLowerCase()) ||
+      tarea.descripcion.toLowerCase().includes(busqueda.toLowerCase()) ||
+      tarea.empleado_asignado.toLowerCase().includes(busqueda.toLowerCase()) ||
+      tarea.distrito_id.toLowerCase().includes(busqueda.toLowerCase());
+    const coincideEstado = filtroEstado === 'todas' || tarea.estado === filtroEstado;
+    const coincidePrioridad = filtroPrioridad === 'todas' || tarea.prioridad === filtroPrioridad;
+    return coincideBusqueda && coincideEstado && coincidePrioridad;
   };
 
-  const tareasFiltradas = filtrarTareas();
+  const tareasActivas = tareas.filter(t => t.activo).filter(cumpleFiltrosBasicos);
+  const tareasInactivas = tareas.filter(t => !t.activo).filter(cumpleFiltrosBasicos);
 
   // Funciones para manejar acciones
   const abrirNuevaTarea = () => {
@@ -216,7 +220,7 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
       <div className="tareas-content" onClick={(e) => e.stopPropagation()}>
         {/* Header con título */}
         <div className="tareas-header">
-          <h1>{obtenerTexto('gestionar_tareas')}</h1>
+          <h1 className="BackGroundColorTitules">{obtenerTexto('gestionar_tareas')}</h1>
           <button className="cerrar-boton" onClick={cerrarModal}>
             <FiX />
           </button>
@@ -271,13 +275,20 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
               <option value="urgente">{obtenerTexto('urgente')}</option>
             </select>
           </div>
+
+          <button 
+            className={`filtro-boton ${mostrarInactivos ? 'activo' : ''}`}
+            onClick={() => setMostrarInactivos((prev) => !prev)}
+          >
+            {mostrarInactivos ? obtenerTexto('ocultar_inactivos') : obtenerTexto('mostrar_inactivos')} ({tareasInactivas.length})
+          </button>
         </div>
         
         <div className="tabla-container">
           <div className="tabla-seccion">
-            <h3 className="tabla-titulo">{obtenerTexto('lista_tareas')} ({tareasFiltradas.length})</h3>
+            <h3 className="tabla-titulo BackGroundColorTitules">{obtenerTexto('lista_tareas')} ({tareasActivas.length})</h3>
             <table className="tareas-tabla">
-              <thead>
+              <thead className="BackGroundColorTablasCabecera">
                 <tr>
                   <th>{obtenerTexto('titulo')}</th>
                   <th>{obtenerTexto('prioridad')}</th>
@@ -289,7 +300,7 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
                 </tr>
               </thead>
               <tbody>
-                {tareasFiltradas.map((tarea) => (
+                {tareasActivas.map((tarea) => (
                   <tr key={tarea.id}>
                     <td>
                       <div className="tarea-titulo">
@@ -353,12 +364,81 @@ const TareasModal: React.FC<TareasModalProps> = ({ estaAbierto, cerrarModal }) =
                 ))}
               </tbody>
             </table>
-            {tareasFiltradas.length === 0 && (
+            {tareasActivas.length === 0 && (
               <div className="sin-resultados">
                 <p>{obtenerTexto('sin_tareas')}</p>
               </div>
             )}
           </div>
+
+          {mostrarInactivos && tareasInactivas.length > 0 && (
+            <div className="tabla-inactivos">
+              <h3 className="tabla-titulo BackGroundColorTitules">{obtenerTexto('mostrar_inactivos')} ({tareasInactivas.length})</h3>
+              <table className="tareas-tabla">
+                <thead className="BackGroundColorTablasCabecera">
+                  <tr>
+                    <th>{obtenerTexto('titulo')}</th>
+                    <th>{obtenerTexto('prioridad')}</th>
+                    <th>{obtenerTexto('estado')}</th>
+                    <th>{obtenerTexto('empleado')}</th>
+                    <th>{obtenerTexto('distrito')}</th>
+                    <th>{obtenerTexto('vencimiento')}</th>
+                    <th>{obtenerTexto('acciones')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tareasInactivas.map((tarea) => (
+                    <tr key={tarea.id}>
+                      <td>
+                        <div className="tarea-titulo">
+                          <strong>{tarea.titulo}</strong>
+                          <p className="tarea-descripcion">{tarea.descripcion}</p>
+                        </div>
+                      </td>
+                      <td>
+                        <span className="prioridad-badge" style={{ backgroundColor: obtenerColorPrioridad(tarea.prioridad) }}>
+                          {obtenerTexto(tarea.prioridad)}
+                        </span>
+                      </td>
+                      <td>
+                        <span className="estado-badge" style={{ backgroundColor: obtenerColorEstado(tarea.estado) }}>
+                          {obtenerTexto(tarea.estado)}
+                        </span>
+                      </td>
+                      <td>
+                        <div className="empleado-info">
+                          <FiUser className="empleado-icono" />
+                          {formatearNombre(tarea.empleado_asignado)}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="distrito-info">
+                          <FiMapPin className="distrito-icono" />
+                          {formatearNombre(tarea.distrito_id)}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="fecha-info">
+                          <FiClock className="fecha-icono" />
+                          {formatearFecha(tarea.fecha_vencimiento)}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="acciones-botones">
+                          <button className="accion-boton editar" onClick={() => editarTarea(tarea)} title={obtenerTexto('editar_tarea')}>
+                            <FiEdit />
+                          </button>
+                          <button className="accion-boton eliminar" onClick={() => eliminarTarea(tarea.id)} title={obtenerTexto('eliminar_tarea')}>
+                            <FiTrash2 />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
     </div>

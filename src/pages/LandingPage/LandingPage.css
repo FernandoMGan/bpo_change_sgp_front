@@ -427,6 +427,23 @@
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
+/* Unificar estilo del email con los formularios CRUD (EmpleadoForm) */
+.formulario-contacto input[type="email"] {
+  padding: 12px;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+  background: #f8f9fa;
+}
+
+.formulario-contacto input[type="email"]:focus {
+  outline: none;
+  border-color: #007bff;
+  background: #ffffff;
+  box-shadow: none;
+}
+
 .form-grupo textarea {
   resize: vertical;
   min-height: 120px;

@@ -155,9 +155,9 @@ const EmpleadosModal: React.FC<EmpleadosModalProps> = ({ estaAbierto, cerrarModa
   // Función para renderizar una tabla de empleados
   const renderizarTablaEmpleados = (empleados: Empleado[], titulo: string) => (
     <div className="tabla-seccion">
-      <h3 className="tabla-titulo">{titulo}</h3>
+      <h3 className="tabla-titulo BackGroundColorTitules">{titulo}</h3>
       <table className="empleados-tabla">
-        <thead>
+        <thead className="BackGroundColorTablasCabecera">
           <tr>
             <th>{obtenerTexto('nombre')}</th>
             <th>{obtenerTexto('apellido')}</th>
@@ -234,7 +234,7 @@ const EmpleadosModal: React.FC<EmpleadosModalProps> = ({ estaAbierto, cerrarModa
       <div className="empleados-content" onClick={(e) => e.stopPropagation()}>
         {/* Header con título */}
         <div className="empleados-header">
-          <h1>{obtenerTexto('gestionar_empleados')}</h1>
+          <h1 className="BackGroundColorTitules">{obtenerTexto('gestionar_empleados')}</h1>
           <button className="cerrar-boton" onClick={cerrarModal}>
             <FiX />
           </button>

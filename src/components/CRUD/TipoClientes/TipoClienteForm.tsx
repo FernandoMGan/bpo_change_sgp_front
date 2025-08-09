@@ -77,7 +77,7 @@ const TipoClienteForm: React.FC<TipoClienteFormProps> = ({ tipoCliente, onGuarda
   return (
     <div className="modal-overlay" onClick={onCancelar}>
       <div className="tipo-cliente-form-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+        <div className="modal-header BackGroundColorForm">
           <h2>
             {tipoCliente ? 'Editar Tipo de Cliente' : 'Nuevo Tipo de Cliente'}
           </h2>

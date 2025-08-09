@@ -218,6 +218,42 @@ export interface CategoriaCliente {
   activo: boolean;          // BOOLEAN - Si está activa
 }
 
+// Condición de Pago
+export interface CondicionPago {
+  id: string;               // UUIDV7 autogenerado
+  nemotecnico: string;      // VARCHAR(15) - Código corto identificador
+  descripcion: string;      // VARCHAR(75) - Descripción de la condición de pago
+  dias: number;             // INT - Días de plazo de pago
+  descuentoProntoPago: number; // CURRENCY(10,3) - Porcentaje de descuento por pronto pago
+  activo: boolean;          // BOOLEAN - Si está activa
+}
+
+// Estado de Cliente
+export interface EstadoCliente {
+  id: number;               // Identificador único del estado
+  nombre: string;           // VARCHAR(15) - Nombre del estado
+  descripcion: string;      // VARCHAR(75) - Descripción breve del estado
+  orden: number;            // Orden secuencial en el flujo
+  es_estado_final: boolean; // Indica si es un estado final (ej: vendido o perdido)
+}
+
+// Estado de Proveedor
+export interface EstadoProveedor {
+  id: number;               // Identificador único del estado
+  nombre: string;           // VARCHAR(15) - Nombre del estado
+  descripcion: string;      // VARCHAR(75) - Descripción breve del estado
+  orden: number;            // Orden secuencial en el flujo
+  es_estado_final: boolean; // Indica si es un estado final
+}
+
+// Rubro de Cliente
+export interface RubroCliente {
+  id: string;          // UUIDv7
+  nemotecnico: string; // VARCHAR(25)
+  descripcion: string; // VARCHAR(75)
+  activo: boolean;     // BOOLEAN
+}
+
 // ========================================
 // TIPOS PARA EL DASHBOARD
 // ========================================

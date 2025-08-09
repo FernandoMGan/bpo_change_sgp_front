@@ -14,6 +14,7 @@ interface Tarea {
   empleado_asignado: string;
   distrito_id: string;
   observaciones: string;
+  activo: boolean;
 }
 
 interface TareaFormProps {
@@ -33,6 +34,7 @@ const TareaForm: React.FC<TareaFormProps> = ({ tarea, onGuardar, onCancelar }) =
     empleado_asignado: '',
     distrito_id: '',
     observaciones: '',
+    activo: true,
   });
   const [errores, setErrores] = useState<{[key: string]: string}>({});
   const { obtenerTexto } = usarTiendaIdioma();
@@ -50,6 +52,7 @@ const TareaForm: React.FC<TareaFormProps> = ({ tarea, onGuardar, onCancelar }) =
         empleado_asignado: tarea.empleado_asignado,
         distrito_id: tarea.distrito_id,
         observaciones: tarea.observaciones,
+        activo: tarea.activo,
       });
     }
   }, [tarea]);
@@ -121,7 +124,7 @@ const TareaForm: React.FC<TareaFormProps> = ({ tarea, onGuardar, onCancelar }) =
   return (
     <div className="modal-overlay" onClick={onCancelar}>
       <div className="tarea-form-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+        <div className="modal-header BackGroundColorForm">
           <h2>
             {tarea ? obtenerTexto('editar_tarea') : obtenerTexto('nueva_tarea')}
           </h2>
@@ -263,11 +266,11 @@ const TareaForm: React.FC<TareaFormProps> = ({ tarea, onGuardar, onCancelar }) =
             <label className="checkbox-label">
               <input
                 type="checkbox"
-                // checked={formData.activo}
-                // onChange={(e) => manejarCambio('activo', e.target.checked)}
+                checked={formData.activo}
+                onChange={(e) => manejarCambio('activo', e.target.checked)}
               />
 
-              {/* {obtenerTexto('activo')} */}
+              {obtenerTexto('activo')}
             </label>
           </div>
 

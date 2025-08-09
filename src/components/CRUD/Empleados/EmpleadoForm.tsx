@@ -115,7 +115,7 @@ const EmpleadoForm: React.FC<EmpleadoFormProps> = ({ empleado, onGuardar, onCanc
   return (
     <div className="modal-overlay" onClick={onCancelar}>
       <div className="empleado-form-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+        <div className="modal-header BackGroundColorForm">
           <h2>
             {empleado ? obtenerTexto('editar_empleado') : obtenerTexto('nuevo_empleado')}
           </h2>

@@ -110,7 +110,7 @@ const EmpresaForm: React.FC<EmpresaFormProps> = ({ empresa, onGuardar, onCancela
   return (
     <div className="modal-overlay" onClick={onCancelar}>
       <div className="empresa-form-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+        <div className="modal-header BackGroundColorForm">
           <h2>
             {empresa ? obtenerTexto('editar_empresa') : obtenerTexto('nueva_empresa')}
           </h2>
@@ -120,56 +120,60 @@ const EmpresaForm: React.FC<EmpresaFormProps> = ({ empresa, onGuardar, onCancela
         </div>
         
         <form onSubmit={manejarEnvio} className="formulario-empresa">
-          <div className="form-group">
-            <label htmlFor="nombre">{obtenerTexto('nombre')} *</label>
-            <input
-              type="text"
-              id="nombre"
-              value={formData.nombre}
-              onChange={(e) => manejarCambio('nombre', e.target.value)}
-              className={errores.nombre ? 'error' : ''}
-              placeholder={obtenerTexto('ingrese_nombre_empresa')}
-            />
-            {errores.nombre && <span className="error-mensaje">{errores.nombre}</span>}
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="nombre">{obtenerTexto('nombre')} *</label>
+              <input
+                type="text"
+                id="nombre"
+                value={formData.nombre}
+                onChange={(e) => manejarCambio('nombre', e.target.value)}
+                className={errores.nombre ? 'error' : ''}
+                placeholder={obtenerTexto('ingrese_nombre_empresa')}
+              />
+              {errores.nombre && <span className="error-mensaje">{errores.nombre}</span>}
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="fantasia">{obtenerTexto('fantasia')} *</label>
+              <input
+                type="text"
+                id="fantasia"
+                value={formData.fantasia}
+                onChange={(e) => manejarCambio('fantasia', e.target.value)}
+                className={errores.fantasia ? 'error' : ''}
+                placeholder={obtenerTexto('ingrese_fantasia')}
+              />
+              {errores.fantasia && <span className="error-mensaje">{errores.fantasia}</span>}
+            </div>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="fantasia">{obtenerTexto('fantasia')} *</label>
-            <input
-              type="text"
-              id="fantasia"
-              value={formData.fantasia}
-              onChange={(e) => manejarCambio('fantasia', e.target.value)}
-              className={errores.fantasia ? 'error' : ''}
-              placeholder={obtenerTexto('ingrese_fantasia')}
-            />
-            {errores.fantasia && <span className="error-mensaje">{errores.fantasia}</span>}
-          </div>
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="email">{obtenerTexto('email')} *</label>
+              <input
+                type="email"
+                id="email"
+                value={formData.email}
+                onChange={(e) => manejarCambio('email', e.target.value)}
+                className={errores.email ? 'error' : ''}
+                placeholder={obtenerTexto('ingrese_email')}
+              />
+              {errores.email && <span className="error-mensaje">{errores.email}</span>}
+            </div>
 
-          <div className="form-group">
-            <label htmlFor="email">{obtenerTexto('email')} *</label>
-            <input
-              type="email"
-              id="email"
-              value={formData.email}
-              onChange={(e) => manejarCambio('email', e.target.value)}
-              className={errores.email ? 'error' : ''}
-              placeholder={obtenerTexto('ingrese_email')}
-            />
-            {errores.email && <span className="error-mensaje">{errores.email}</span>}
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="telefono_principal">{obtenerTexto('telefono')} *</label>
-            <input
-              type="tel"
-              id="telefono_principal"
-              value={formData.telefono_principal}
-              onChange={(e) => manejarCambio('telefono_principal', e.target.value)}
-              className={errores.telefono_principal ? 'error' : ''}
-              placeholder={obtenerTexto('ingrese_telefono')}
-            />
-            {errores.telefono_principal && <span className="error-mensaje">{errores.telefono_principal}</span>}
+            <div className="form-group">
+              <label htmlFor="telefono_principal">{obtenerTexto('telefono')} *</label>
+              <input
+                type="tel"
+                id="telefono_principal"
+                value={formData.telefono_principal}
+                onChange={(e) => manejarCambio('telefono_principal', e.target.value)}
+                className={errores.telefono_principal ? 'error' : ''}
+                placeholder={obtenerTexto('ingrese_telefono')}
+              />
+              {errores.telefono_principal && <span className="error-mensaje">{errores.telefono_principal}</span>}
+            </div>
           </div>
 
           <div className="form-group">

@@ -96,7 +96,7 @@ const DistritoForm: React.FC<DistritoFormProps> = ({ distrito, onGuardar, onCanc
   return (
     <div className="modal-overlay" onClick={onCancelar}>
       <div className="distrito-form-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+        <div className="modal-header BackGroundColorForm">
           <h2>
             {distrito ? obtenerTexto('editar_distrito') : obtenerTexto('nuevo_distrito')}
           </h2>

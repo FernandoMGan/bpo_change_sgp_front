@@ -115,9 +115,9 @@ const TipoClientesModal: React.FC<TipoClientesModalProps> = ({ estaAbierto, cerr
   // Función para renderizar una tabla de tipos de cliente
   const renderizarTablaTipoClientes = (tipoClientes: TipoCliente[], titulo: string) => (
     <div className="tabla-seccion">
-      <h3 className="tabla-titulo">{titulo}</h3>
+      <h3 className="tabla-titulo BackGroundColorTitules">{titulo}</h3>
       <table className="tipo-clientes-tabla">
-        <thead>
+        <thead className="BackGroundColorTablasCabecera">
           <tr>
             <th>Nemotécnico</th>
             <th>Descripción</th>
@@ -196,7 +196,7 @@ const TipoClientesModal: React.FC<TipoClientesModalProps> = ({ estaAbierto, cerr
       <div className="tipo-clientes-content" onClick={(e) => e.stopPropagation()}>
         {/* Header con título */}
         <div className="tipo-clientes-header">
-          <h1>Gestionar Tipos de Cliente</h1>
+          <h1 className="BackGroundColorTitules">Gestionar Tipos de Cliente</h1>
           <button className="cerrar-boton" onClick={cerrarModal}>
             <FiX />
           </button>

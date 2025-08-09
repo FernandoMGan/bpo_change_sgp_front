@@ -45,12 +45,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 1.5rem 1rem;
-  border-bottom: 1px solid #eee;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 8px 8px 0 0;
 }
 
 .modal-header h2 {
   margin: 0;
-  color: #333;
+  color: white;
   font-size: 1.5rem;
   font-weight: 600;
 }
@@ -59,7 +61,7 @@
   background: none;
   border: none;
   font-size: 1.5rem;
-  color: #666;
+  color: white;
   cursor: pointer;
   padding: 0.5rem;
   border-radius: 50%;
@@ -70,8 +72,8 @@
 }
 
 .cerrar-boton:hover {
-  background: #f5f5f5;
-  color: #333;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
 }
 
 /* Formulario de login */

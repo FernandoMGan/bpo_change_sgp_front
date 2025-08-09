@@ -187,9 +187,9 @@ const SuscriptoresModal: React.FC<SuscriptoresModalProps> = ({ estaAbierto, cerr
   // Función para renderizar una tabla de suscriptores
   const renderizarTablaSuscriptores = (suscriptores: Suscriptor[], titulo: string) => (
     <div className="tabla-seccion">
-      <h3 className="tabla-titulo">{titulo}</h3>
+      <h3 className="tabla-titulo BackGroundColorTitules">{titulo}</h3>
       <table className="suscriptores-tabla">
-        <thead>
+        <thead className="BackGroundColorTablasCabecera">
           <tr>
             <th>{obtenerTexto('nombre')}</th>
             <th>{obtenerTexto('fantasia')}</th>
@@ -265,7 +265,7 @@ const SuscriptoresModal: React.FC<SuscriptoresModalProps> = ({ estaAbierto, cerr
       <div className="suscriptores-content" onClick={(e) => e.stopPropagation()}>
         {/* Header con título */}
         <div className="suscriptores-header">
-          <h1>{obtenerTexto('gestionar_suscriptores')}</h1>
+          <h1 className="BackGroundColorTitules">{obtenerTexto('gestionar_suscriptores')}</h1>
           <button className="cerrar-boton" onClick={cerrarModal}>
             <FiX />
           </button>

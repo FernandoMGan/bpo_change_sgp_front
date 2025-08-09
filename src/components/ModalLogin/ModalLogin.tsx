@@ -82,7 +82,7 @@ const ModalLogin: React.FC<ModalLoginProps> = ({ estaAbierto, cerrarModal }) => 
     <div className="modal-overlay" onClick={manejarCerrar}>
       <div className="modal-contenido" onClick={(e) => e.stopPropagation()}>
         {/* Encabezado del modal */}
-        <div className="modal-header">
+        <div className="modal-header BackGroundColorForm">
           <h2>{obtenerTexto('inicio_sesion')}</h2>
           <button className="cerrar-boton" onClick={manejarCerrar}>
             <FiX />

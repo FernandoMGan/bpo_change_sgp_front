@@ -151,9 +151,9 @@ const EmpresasModal: React.FC<EmpresasModalProps> = ({ estaAbierto, cerrarModal 
   // Función para renderizar una tabla de empresas
   const renderizarTablaEmpresas = (empresas: Empresa[], titulo: string) => (
     <div className="tabla-seccion">
-      <h3 className="tabla-titulo">{titulo}</h3>
+      <h3 className="tabla-titulo BackGroundColorTitules">{titulo}</h3>
       <table className="empresas-tabla">
-        <thead>
+        <thead className="BackGroundColorTablasCabecera">
           <tr>
             <th>{obtenerTexto('nombre')}</th>
             <th>{obtenerTexto('fantasia')}</th>
@@ -227,7 +227,7 @@ const EmpresasModal: React.FC<EmpresasModalProps> = ({ estaAbierto, cerrarModal 
     <div className="empresas-container" onClick={cerrarModal}>
       <div className="empresas-content" onClick={(e) => e.stopPropagation()}>
         <div className="empresas-header">
-          <h1>{obtenerTexto('gestionar_empresas')}</h1>
+          <h1 className="BackGroundColorTitules">{obtenerTexto('gestionar_empresas')}</h1>
           <button className="cerrar-boton" onClick={cerrarModal}>
             <FiX />
           </button>

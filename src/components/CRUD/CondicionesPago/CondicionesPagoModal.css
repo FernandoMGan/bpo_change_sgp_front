@@ -1,0 +1,346 @@
+/* Estilos específicos para el modal de Condiciones de Pago */
+
+.condiciones-pago-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.condiciones-pago-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 1200px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.condiciones-pago-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 1px solid #e1e5e9;
+  background: var(--background-color-titules);
+  color: #ffffff;
+}
+
+.condiciones-pago-header h1 {
+  margin: 0;
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.condiciones-pago-herramientas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: white;
+  border-bottom: 1px solid #e1e5e9;
+  gap: 20px;
+}
+
+.busqueda-container {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.busqueda-icono {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  font-size: 16px;
+}
+
+.busqueda-input {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+  background: #f8f9fa;
+}
+
+.busqueda-input:focus {
+  outline: none;
+  border-color: #007bff;
+  background: white;
+}
+
+.nuevo-boton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.nuevo-boton:hover {
+  background: #0056b3;
+  transform: translateY(-1px);
+}
+
+.filtros-container {
+  display: flex;
+  gap: 10px;
+  padding: 15px 30px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.filtro-boton {
+  padding: 8px 16px;
+  border: 2px solid #e1e5e9;
+  background: white;
+  color: #6c757d;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.filtro-boton:hover {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.filtro-boton.activo {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.tabla-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 30px;
+}
+
+.tabla-seccion {
+  margin-bottom: 30px;
+}
+
+.tabla-titulo {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.condiciones-pago-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.condiciones-pago-tabla thead { background: var(--background-color-tablas-cabecera); }
+
+.condiciones-pago-tabla th {
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #e1e5e9;
+  font-size: 14px;
+}
+
+.condiciones-pago-tabla td {
+  padding: 12px;
+  border-bottom: 1px solid #e1e5e9;
+  font-size: 14px;
+}
+
+.condiciones-pago-tabla tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.nemotecnico-badge {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.descripcion-texto {
+  color: #333;
+  font-weight: 500;
+}
+
+.dias-badge {
+  background: #f3e5f5;
+  color: #7b1fa2;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.descuento-badge {
+  background: #e8f5e8;
+  color: #388e3c;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.estado-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.estado-badge.activo {
+  background: #e8f5e8;
+  color: #388e3c;
+}
+
+.estado-badge.inactivo {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+.acciones-botones {
+  display: flex;
+  gap: 8px;
+}
+
+.accion-boton {
+  padding: 6px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.accion-boton.editar {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.accion-boton.editar:hover {
+  background: #ffe0b2;
+  transform: scale(1.1);
+}
+
+.accion-boton.eliminar {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+.accion-boton.eliminar:hover {
+  background: #ffcdd2;
+  transform: scale(1.1);
+}
+
+.sin-resultados {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.tabla-inactivos {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #e1e5e9;
+}
+
+.cerrar-boton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.cerrar-boton:hover {
+  background: #f8f9fa;
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .condiciones-pago-container {
+    padding: 10px;
+  }
+  
+  .condiciones-pago-content {
+    max-height: 95vh;
+  }
+  
+  .condiciones-pago-header {
+    padding: 15px 20px;
+  }
+  
+  .condiciones-pago-header h1 {
+    font-size: 20px;
+  }
+  
+  .condiciones-pago-herramientas {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+  
+  .busqueda-container {
+    max-width: none;
+    width: 100%;
+  }
+  
+  .filtros-container {
+    flex-wrap: wrap;
+    padding: 10px 20px;
+  }
+  
+  .tabla-container {
+    padding: 15px 20px;
+  }
+  
+  .condiciones-pago-tabla {
+    font-size: 12px;
+  }
+  
+  .condiciones-pago-tabla th,
+  .condiciones-pago-tabla td {
+    padding: 8px 6px;
+  }
+}

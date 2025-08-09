@@ -94,7 +94,7 @@ const CategoriaClienteForm: React.FC<CategoriaClienteFormProps> = ({ categoriaCl
   return (
     <div className="modal-overlay" onClick={onCancelar}>
       <div className="categoria-cliente-form-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+        <div className="modal-header BackGroundColorForm">
           <h2>
             {categoriaCliente ? 'Editar Categoría de Cliente' : 'Nueva Categoría de Cliente'}
           </h2>
@@ -104,20 +104,37 @@ const CategoriaClienteForm: React.FC<CategoriaClienteFormProps> = ({ categoriaCl
         </div>
         
         <form onSubmit={manejarEnvio} className="formulario-categoria-cliente">
-          <div className="form-group">
-            <label htmlFor="id">ID de Categoría *</label>
-            <input
-              type="text"
-              id="id"
-              value={formData.id}
-              onChange={(e) => manejarCambio('id', e.target.value.toUpperCase())}
-              className={errores.id ? 'error' : ''}
-              placeholder="A, B, C..."
-              maxLength={1}
-              style={{ textTransform: 'uppercase' }}
-            />
-            {errores.id && <span className="error-mensaje">{errores.id}</span>}
-            <small className="campo-ayuda">Una sola letra (A-Z)</small>
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="id">ID de Categoría *</label>
+              <input
+                type="text"
+                id="id"
+                value={formData.id}
+                onChange={(e) => manejarCambio('id', e.target.value.toUpperCase())}
+                className={errores.id ? 'error' : ''}
+                placeholder="A, B, C..."
+                maxLength={1}
+                style={{ textTransform: 'uppercase' }}
+              />
+              {errores.id && <span className="error-mensaje">{errores.id}</span>}
+              <small className="campo-ayuda">Una sola letra (A-Z)</small>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="orden">Orden de Prioridad *</label>
+              <input
+                type="number"
+                id="orden"
+                value={formData.orden}
+                onChange={(e) => manejarCambio('orden', parseInt(e.target.value) || 1)}
+                className={errores.orden ? 'error' : ''}
+                placeholder="1, 2, 3..."
+                min="1"
+              />
+              {errores.orden && <span className="error-mensaje">{errores.orden}</span>}
+              <small className="campo-ayuda">Orden de prioridad (1 = más alta prioridad)</small>
+            </div>
           </div>
 
           <div className="form-group">
@@ -133,21 +150,6 @@ const CategoriaClienteForm: React.FC<CategoriaClienteFormProps> = ({ categoriaCl
             />
             {errores.descripcion && <span className="error-mensaje">{errores.descripcion}</span>}
             <small className="campo-ayuda">Máximo 75 caracteres ({formData.descripcion.length}/75)</small>
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="orden">Orden de Prioridad *</label>
-            <input
-              type="number"
-              id="orden"
-              value={formData.orden}
-              onChange={(e) => manejarCambio('orden', parseInt(e.target.value) || 1)}
-              className={errores.orden ? 'error' : ''}
-              placeholder="1, 2, 3..."
-              min="1"
-            />
-            {errores.orden && <span className="error-mensaje">{errores.orden}</span>}
-            <small className="campo-ayuda">Orden de prioridad (1 = más alta prioridad)</small>
           </div>
 
           <div className="form-group checkbox-group">

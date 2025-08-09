@@ -135,9 +135,9 @@ const DistritosModal: React.FC<DistritosModalProps> = ({ estaAbierto, cerrarModa
   // Función para renderizar una tabla de distritos
   const renderizarTablaDistritos = (distritos: Distrito[], titulo: string) => (
     <div className="tabla-seccion">
-      <h3 className="tabla-titulo">{titulo}</h3>
+      <h3 className="tabla-titulo BackGroundColorTitules">{titulo}</h3>
       <table className="distritos-tabla">
-        <thead>
+        <thead className="BackGroundColorTablasCabecera">
           <tr>
             <th>{obtenerTexto('nombre')}</th>
             <th>{obtenerTexto('codigo_interno')}</th>
@@ -208,7 +208,7 @@ const DistritosModal: React.FC<DistritosModalProps> = ({ estaAbierto, cerrarModa
       <div className="distritos-content" onClick={(e) => e.stopPropagation()}>
         {/* Header con título */}
         <div className="distritos-header">
-          <h1>{obtenerTexto('gestionar_distritos')}</h1>
+          <h1 className="BackGroundColorTitules">{obtenerTexto('gestionar_distritos')}</h1>
           <button className="cerrar-boton" onClick={cerrarModal}>
             <FiX />
           </button>

@@ -4,6 +4,8 @@
 
 Sistema de gestión integral para la administración de tareas, empleados, distritos y empresas. Desarrollado con React, TypeScript y Vite, con soporte multiidioma y control de acceso basado en roles.
 
+> Referencia de diseño y estilos: consulta la guía de normalización en `Normalizacion.md`.
+
 ## ✨ Características Principales
 
 ### 🌐 Multiidioma
@@ -249,6 +251,40 @@ Cada componente incluye:
 - **Email**: info@bpochange.com
 - **Teléfono**: +54 11 1234-5678
 - **Dirección**: Av. Corrientes 1234, CABA, Argentina
+
+## 🧱 Foundation de Normalización de UI
+
+Consulta la guía completa en `Normalizacion.md`.
+
+### Resumen de Cambios Clave
+- **Utilidades CSS globales** (`src/index.css`):
+  - `.BackGroundColorForm`, `.BackGroundColorTitules`, `.BackGroundColorTablasCabecera` para unificar headers de formularios, títulos y cabeceras de tablas.
+- **Variables globales** (configuradas en `src/main.tsx` desde `src/config/parametrosSistema.ts`):
+  - `--background-color-form`, `--background-color-titules`, `--background-color-tablas-cabecera`.
+- **Estilos compartidos de formularios** (`src/components/CRUD/shared/ModalStyles.css`):
+  - Inputs, selects y textareas normalizados: padding 12px, borde 2px `#e1e5e9`, radio 6px, `font-size: 14px`, `background: #f8f9fa`, foco azul, `width: 100%` y `box-sizing: border-box`.
+  - Layout con `.form-row` (dos columnas) y `.form-group`.
+  - Botones `.btn-primary` y `.btn-secondary` unificados; contenedor `.form-actions`.
+- **Estilos compartidos de modales de listado** (`src/components/CRUD/shared/ModalMainStyles.css`):
+  - Headers principales con `var(--background-color-titules)` y `h1` con `.BackGroundColorTitules`.
+  - Tablas con `thead` usando `.BackGroundColorTablasCabecera`.
+
+### Componentes Actualizados
+- Formularios: Empleado, Empresa, Distrito, Tarea, Tipo de Cliente, Categoría de Cliente, Condición de Pago, Estado de Cliente, Estado de Proveedor, Suscriptor.
+- Modales de gestión/listado: Empleados, Empresas, Distritos, Tareas, Tipo de Clientes, Categorías de Cliente, Condiciones de Pago, Estados de Cliente, Estados de Proveedor, Suscriptores, Rubros de Cliente.
+
+### Funcional y UX
+- `TareasModal`: filtro de “inactivos” migrado a botón toggle (“Mostrar/Ocultar Inactivos”) con tabla separada.
+- `EstadoClienteForm` y `EstadoProveedorForm`: “Es Estado Final/Activo” por defecto en `true`.
+- Normalización de selects/combos y botones de acción en formularios clave.
+- `LandingPage`: email con estilo normalizado.
+- `Suscriptores`: contenedor con fondo blanco y padding interno consistente.
+
+### Cómo usar (resumen)
+- Header de formularios: añadir `.BackGroundColorForm` al `div.modal-header`.
+- Títulos: usar `.BackGroundColorTitules` en `h1`/`h3` de secciones.
+- Tablas: aplicar `.BackGroundColorTablasCabecera` en `thead`.
+- Formularios nuevos: crear `.formulario-<entidad>`, usar `.form-row` y `.form-group`; no usar estilos inline en controles para heredar la normalización.
 
 ---
 

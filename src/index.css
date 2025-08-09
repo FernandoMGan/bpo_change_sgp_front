@@ -11,6 +11,10 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Variables de color de fondo con valores por defecto (se sobrescriben en runtime) */
+  --background-color-form: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --background-color-titules: linear-gradient(90deg,rgba(114, 233, 242, 1) 19%, rgba(147, 138, 242, 0.92) 55%, rgba(137, 134, 196, 1) 100%);
+  --background-color-tablas-cabecera: linear-gradient(90deg,rgba(114, 242, 204, 1) 0%, rgba(157, 242, 138, 1) 49%, rgba(196, 196, 134, 1) 100%);
 }
 
 a {
@@ -63,4 +67,21 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+/* Utilidades globales para fondos estandarizados */
+.BackGroundColorForm {
+  background: var(--background-color-form) !important;
+  color: #ffffff;
+}
+
+.BackGroundColorTitules {
+  background: var(--background-color-titules) !important;
+  color: #ffffff;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.BackGroundColorTablasCabecera {
+  background: var(--background-color-tablas-cabecera) !important;
 }

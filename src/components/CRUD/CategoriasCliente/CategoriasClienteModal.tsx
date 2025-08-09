@@ -129,9 +129,9 @@ const CategoriasClienteModal: React.FC<CategoriasClienteModalProps> = ({ estaAbi
   // Función para renderizar una tabla de categorías
   const renderizarTablaCategorias = (categorias: CategoriaCliente[], titulo: string) => (
     <div className="tabla-seccion">
-      <h3 className="tabla-titulo">{titulo}</h3>
+      <h3 className="tabla-titulo BackGroundColorTitules">{titulo}</h3>
       <table className="categorias-cliente-tabla">
-        <thead>
+        <thead className="BackGroundColorTablasCabecera">
           <tr>
             <th>ID</th>
             <th>Descripción</th>
@@ -217,7 +217,7 @@ const CategoriasClienteModal: React.FC<CategoriasClienteModalProps> = ({ estaAbi
       <div className="categorias-cliente-content" onClick={(e) => e.stopPropagation()}>
         {/* Header con título */}
         <div className="categorias-cliente-header">
-          <h1>Gestionar Categorías de Cliente</h1>
+          <h1 className="BackGroundColorTitules">Gestionar Categorías de Cliente</h1>
           <button className="cerrar-boton" onClick={cerrarModal}>
             <FiX />
           </button>

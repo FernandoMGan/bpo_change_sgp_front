@@ -55,7 +55,7 @@ const ModalOpciones: React.FC<ModalOpcionesProps> = ({
   return (
     <div className="modal-overlay" onClick={cerrarModal}>
       <div className="modal-opciones" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+        <div className="modal-header BackGroundColorForm">
           <h2>Opciones para {tarjeta.titulo}</h2>
           <button className="cerrar-boton" onClick={cerrarModal}>
             <FiX />

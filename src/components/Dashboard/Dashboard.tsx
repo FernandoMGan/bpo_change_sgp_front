@@ -2,19 +2,23 @@
 // Muestra estadísticas y información relevante según el rol del usuario
 
 import React, { useState } from 'react';
-import { FiActivity, FiUsers, FiMapPin, FiCheckCircle, FiTrendingUp, FiAlertCircle, FiHome } from 'react-icons/fi';
+import { FiUsers, FiMapPin, FiTrendingUp, FiCreditCard, FiFlag, FiActivity, FiCheckCircle, FiAlertCircle, FiHome, FiTruck, FiTag } from 'react-icons/fi';
 import { usarTiendaAutenticacion } from '../../store/tiendaAutenticacion';
 import { usarTiendaIdioma } from '../../store/tiendaIdioma';
-import ModalOpciones from '../ModalOpciones/ModalOpciones';
-import SuscriptoresModal from '../CRUD/Suscriptores/SuscriptoresModal';
-import DistritosModal from '../CRUD/Distritos/DistritosModal';
 import EmpleadosModal from '../CRUD/Empleados/EmpleadosModal';
+import DistritosModal from '../CRUD/Distritos/DistritosModal';
 import EmpresasModal from '../CRUD/Empresas/EmpresasModal';
 import TareasModal from '../CRUD/Tareas/TareasModal';
+import SuscriptoresModal from '../CRUD/Suscriptores/SuscriptoresModal';
 import TipoClientesModal from '../CRUD/TipoClientes/TipoClientesModal';
 import CategoriasClienteModal from '../CRUD/CategoriasCliente/CategoriasClienteModal';
-import type { TarjetaDashboard } from '../../types';
+import CondicionesPagoModal from '../CRUD/CondicionesPago/CondicionesPagoModal';
+import EstadosClienteModal from '../CRUD/EstadosCliente/EstadosClienteModal';
+import EstadosProveedorModal from '../CRUD/EstadosProveedor/EstadosProveedorModal';
+import ModalOpciones from '../ModalOpciones/ModalOpciones';
 import './Dashboard.css';
+import type { TarjetaDashboard } from '../../types';
+import RubrosClienteModal from '../CRUD/RubrosCliente/RubrosClienteModal';
 
 interface DashboardProps {
   mostrarModalSuscriptores?: boolean;
@@ -35,6 +39,10 @@ const Dashboard: React.FC<DashboardProps> = ({
   const [mostrarModalTareas, setMostrarModalTareas] = useState(false);
   const [mostrarModalTipoClientes, setMostrarModalTipoClientes] = useState(false);
   const [mostrarModalCategoriasCliente, setMostrarModalCategoriasCliente] = useState(false);
+  const [mostrarModalCondicionesPago, setMostrarModalCondicionesPago] = useState(false);
+  const [mostrarModalEstadosCliente, setMostrarModalEstadosCliente] = useState(false);
+  const [mostrarModalEstadosProveedor, setMostrarModalEstadosProveedor] = useState(false);
+  const [mostrarModalRubrosCliente, setMostrarModalRubrosCliente] = useState(false);
   const [tarjetaSeleccionada, setTarjetaSeleccionada] = useState<TarjetaDashboard | null>(null);
 
   // Obtener datos de las tiendas
@@ -88,7 +96,7 @@ const Dashboard: React.FC<DashboardProps> = ({
           titulo: 'Empresas',
           valor: '5',
           descripcion: 'Registradas',
-          icono: 'FiBuilding',
+          icono: 'FiHome',
           color: '#1abc9c'
         },
         {
@@ -104,6 +112,34 @@ const Dashboard: React.FC<DashboardProps> = ({
           descripcion: 'Definidas',
           icono: 'FiTrendingUp',
           color: '#27ae60'
+        },
+        {
+          titulo: 'Condiciones Pago',
+          valor: '5',
+          descripcion: 'Configuradas',
+          icono: 'FiCreditCard',
+          color: '#e67e22'
+        },
+        {
+          titulo: 'Estados Cliente',
+          valor: '7',
+          descripcion: 'Definidos',
+          icono: 'FiFlag',
+          color: '#9b59b6'
+        },
+        {
+          titulo: 'Estados Proveedor',
+          valor: '5',
+          descripcion: 'Configurados',
+          icono: 'FiTruck',
+          color: '#3498db'
+        },
+        {
+          titulo: 'Rubros Cliente',
+          valor: '5',
+          descripcion: 'Definidos',
+          icono: 'FiTag',
+          color: '#16a085'
         }
       );
     }
@@ -132,7 +168,11 @@ const Dashboard: React.FC<DashboardProps> = ({
       'FiCheckCircle': <FiCheckCircle />,
       'FiTrendingUp': <FiTrendingUp />,
       'FiAlertCircle': <FiAlertCircle />,
-      'FiBuilding': <FiHome />
+      'FiHome': <FiHome />,
+      'FiCreditCard': <FiCreditCard />,
+      'FiFlag': <FiFlag />,
+      'FiTruck': <FiTruck />,
+      'FiTag': <FiTag />
     };
     return iconos[nombreIcono] || <FiActivity />;
   };
@@ -162,6 +202,18 @@ const Dashboard: React.FC<DashboardProps> = ({
     } else if (tarjeta.titulo === 'Categorías Cliente') {
       // Si es categorías cliente, abrir directamente el modal de categorías cliente
       setMostrarModalCategoriasCliente(true);
+    } else if (tarjeta.titulo === 'Condiciones Pago') {
+      // Si es condiciones de pago, abrir directamente el modal de condiciones de pago
+      setMostrarModalCondicionesPago(true);
+    } else if (tarjeta.titulo === 'Estados Cliente') {
+      // Si es estados de cliente, abrir directamente el modal de estados de cliente
+      setMostrarModalEstadosCliente(true);
+    } else if (tarjeta.titulo === 'Estados Proveedor') {
+      // Si es estados de proveedor, abrir directamente el modal de estados de proveedor
+      setMostrarModalEstadosProveedor(true);
+    } else if (tarjeta.titulo === 'Rubros Cliente') {
+      // Si es rubros de cliente, abrir directamente el modal de rubros de cliente
+      setMostrarModalRubrosCliente(true);
     } else {
       // Para otras tarjetas, abrir el modal de opciones
       setMostrarModalOpciones(true);
@@ -207,6 +259,26 @@ const Dashboard: React.FC<DashboardProps> = ({
   // Función para cerrar modal de categorías cliente
   const cerrarModalCategoriasCliente = () => {
     setMostrarModalCategoriasCliente(false);
+  };
+
+  // Función para cerrar modal de condiciones de pago
+  const cerrarModalCondicionesPago = () => {
+    setMostrarModalCondicionesPago(false);
+  };
+
+  // Función para cerrar modal de estados de cliente
+  const cerrarModalEstadosCliente = () => {
+    setMostrarModalEstadosCliente(false);
+  };
+
+  // Función para cerrar modal de estados de proveedor
+  const cerrarModalEstadosProveedor = () => {
+    setMostrarModalEstadosProveedor(false);
+  };
+
+  // Función para cerrar modal de rubros de cliente
+  const cerrarModalRubrosCliente = () => {
+    setMostrarModalRubrosCliente(false);
   };
 
   // Función para manejar la selección de Gestor desde el modal de opciones
@@ -415,6 +487,30 @@ const Dashboard: React.FC<DashboardProps> = ({
       <CategoriasClienteModal 
         estaAbierto={mostrarModalCategoriasCliente}
         cerrarModal={cerrarModalCategoriasCliente}
+      />
+
+      {/* Modal de condiciones de pago */}
+      <CondicionesPagoModal 
+        estaAbierto={mostrarModalCondicionesPago}
+        cerrarModal={cerrarModalCondicionesPago}
+      />
+
+      {/* Modal de estados de cliente */}
+      <EstadosClienteModal 
+        estaAbierto={mostrarModalEstadosCliente}
+        cerrarModal={cerrarModalEstadosCliente}
+      />
+
+      {/* Modal de estados de proveedor */}
+      <EstadosProveedorModal 
+        estaAbierto={mostrarModalEstadosProveedor}
+        cerrarModal={cerrarModalEstadosProveedor}
+      />
+
+      {/* Modal de rubros de cliente */}
+      <RubrosClienteModal
+        estaAbierto={mostrarModalRubrosCliente}
+        cerrarModal={cerrarModalRubrosCliente}
       />
     </div>
   );
