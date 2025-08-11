@@ -1,59 +1,195 @@
 // Componente principal del Dashboard
-// Muestra estadísticas y información relevante según el rol del usuario
+// Muestra estadísticas e información relevante según el rol del usuario
 
-import React, { useState } from 'react';
-import { FiUsers, FiMapPin, FiTrendingUp, FiCreditCard, FiFlag, FiActivity, FiCheckCircle, FiAlertCircle, FiHome, FiTruck, FiTag } from 'react-icons/fi';
-import { usarTiendaAutenticacion } from '../../store/tiendaAutenticacion';
-import { usarTiendaIdioma } from '../../store/tiendaIdioma';
-import EmpleadosModal from '../CRUD/Empleados/EmpleadosModal';
-import DistritosModal from '../CRUD/Distritos/DistritosModal';
-import EmpresasModal from '../CRUD/Empresas/EmpresasModal';
-import TareasModal from '../CRUD/Tareas/TareasModal';
-import SuscriptoresModal from '../CRUD/Suscriptores/SuscriptoresModal';
-import TipoClientesModal from '../CRUD/TipoClientes/TipoClientesModal';
+import React, { useState, useEffect } from 'react';
+import { 
+  FiActivity, 
+  FiAlertCircle, 
+  FiCheckCircle, 
+  FiCreditCard, 
+  FiFlag, 
+  FiHome, 
+  FiMapPin, 
+  FiPackage, 
+  FiTag, 
+  FiTrendingUp, 
+  FiTruck, 
+  FiUsers 
+} from 'react-icons/fi';
+
+// Imports de componentes CRUD
 import CategoriasClienteModal from '../CRUD/CategoriasCliente/CategoriasClienteModal';
+import ClientesModal from '../CRUD/Clientes/ClientesModal';
 import CondicionesPagoModal from '../CRUD/CondicionesPago/CondicionesPagoModal';
+import DistritosModal from '../CRUD/Distritos/DistritosModal';
+import EmpleadosModal from '../CRUD/Empleados/EmpleadosModal';
+import EmpresasModal from '../CRUD/Empresas/EmpresasModal';
 import EstadosClienteModal from '../CRUD/EstadosCliente/EstadosClienteModal';
 import EstadosProveedorModal from '../CRUD/EstadosProveedor/EstadosProveedorModal';
-import ModalOpciones from '../ModalOpciones/ModalOpciones';
-import './Dashboard.css';
-import type { TarjetaDashboard } from '../../types';
+import FamiliasInsumosModal from '../CRUD/FamiliasInsumos/FamiliasInsumosModal';
+import InsumosModal from '../CRUD/Insumos/InsumosModal';
+import ProductosInsumosModal from '../CRUD/ProductosInsumos/ProductosInsumosModal';
+import ProveedoresModal from '../CRUD/Proveedores/ProveedoresModal';
 import RubrosClienteModal from '../CRUD/RubrosCliente/RubrosClienteModal';
+import SuscriptoresModal from '../CRUD/Suscriptores/SuscriptoresModal';
+import TareasModal from '../CRUD/Tareas/TareasModal';
+import TipoClientesModal from '../CRUD/TipoClientes/TipoClientesModal';
+import TiposInsumosModal from '../CRUD/TiposInsumo/TiposInsumosModal';
+import UnidadesModal from '../CRUD/Unidades/UnidadesModal';
 
+// Imports de otros componentes
+import ModalOpciones from '../ModalOpciones/ModalOpciones';
+
+// Imports de store y tipos
+import { usarTiendaAutenticacion } from '../../store/tiendaAutenticacion';
+import { usarTiendaIdioma } from '../../store/tiendaIdioma';
+import type { TarjetaDashboard } from '../../types';
+
+// Imports de estilos
+import './Dashboard.css';
+
+// Interfaces
 interface DashboardProps {
   mostrarModalSuscriptores?: boolean;
   cerrarModalSuscriptores?: () => void;
+  mostrarModalClientes?: boolean;
+  cerrarModalClientes?: () => void;
+  mostrarModalProveedores?: boolean;
+  cerrarModalProveedores?: () => void;
+  mostrarModalProductosInsumos?: boolean;
+  cerrarModalProductosInsumos?: () => void;
+  mostrarModalInsumos?: boolean;
+  cerrarModalInsumos?: () => void;
+}
+
+interface FamiliaInsumo {
+  id: string;
+  nombre: string;
+  descripcion: string;
+  activo: boolean;
+}
+
+interface ProductoInsumo {
+  id: string;
+  familia_id: string;
+  nombre: string;
+  descripcion: string;
+  activo: boolean;
 }
 
 // Componente principal del Dashboard
 const Dashboard: React.FC<DashboardProps> = ({ 
   mostrarModalSuscriptores = false, 
-  cerrarModalSuscriptores 
+  cerrarModalSuscriptores,
+  mostrarModalClientes: mostrarModalClientesProp = false,
+  cerrarModalClientes,
+  mostrarModalProveedores: mostrarModalProveedoresProp = false,
+  cerrarModalProveedores,
+  mostrarModalProductosInsumos: mostrarModalProductosInsumosProp = false,
+  cerrarModalProductosInsumos,
+  mostrarModalInsumos = false,
+  cerrarModalInsumos
 }) => {
-  // Estados locales
-  const [mostrarModalOpciones, setMostrarModalOpciones] = useState(false);
-  const [mostrarModalSuscriptoresLocal, setMostrarModalSuscriptoresLocal] = useState(false);
+  // Estados de modales CRUD
+  const [mostrarModalCategoriasCliente, setMostrarModalCategoriasCliente] = useState(false);
+  const [mostrarModalClientes, setMostrarModalClientes] = useState(false);
+  const [mostrarModalCondicionesPago, setMostrarModalCondicionesPago] = useState(false);
   const [mostrarModalDistritos, setMostrarModalDistritos] = useState(false);
   const [mostrarModalEmpleados, setMostrarModalEmpleados] = useState(false);
   const [mostrarModalEmpresas, setMostrarModalEmpresas] = useState(false);
-  const [mostrarModalTareas, setMostrarModalTareas] = useState(false);
-  const [mostrarModalTipoClientes, setMostrarModalTipoClientes] = useState(false);
-  const [mostrarModalCategoriasCliente, setMostrarModalCategoriasCliente] = useState(false);
-  const [mostrarModalCondicionesPago, setMostrarModalCondicionesPago] = useState(false);
   const [mostrarModalEstadosCliente, setMostrarModalEstadosCliente] = useState(false);
   const [mostrarModalEstadosProveedor, setMostrarModalEstadosProveedor] = useState(false);
+  const [mostrarModalFamiliasInsumos, setMostrarModalFamiliasInsumos] = useState(false);
+  const [mostrarModalInsumosLocal, setMostrarModalInsumosLocal] = useState(false);
+  const [mostrarModalProductosInsumos, setMostrarModalProductosInsumos] = useState(false);
+  const [mostrarModalProveedores, setMostrarModalProveedores] = useState(false);
   const [mostrarModalRubrosCliente, setMostrarModalRubrosCliente] = useState(false);
+  const [mostrarModalSuscriptoresLocal, setMostrarModalSuscriptoresLocal] = useState(false);
+  const [mostrarModalTareas, setMostrarModalTareas] = useState(false);
+  const [mostrarModalTipoClientes, setMostrarModalTipoClientes] = useState(false);
+  const [mostrarModalTiposInsumos, setMostrarModalTiposInsumos] = useState(false);
+  const [mostrarModalUnidades, setMostrarModalUnidades] = useState(false);
+
+  // Estados de control
+  const [mostrarModalOpciones, setMostrarModalOpciones] = useState(false);
   const [tarjetaSeleccionada, setTarjetaSeleccionada] = useState<TarjetaDashboard | null>(null);
 
   // Obtener datos de las tiendas
   const { usuario } = usarTiendaAutenticacion();
   const { obtenerTexto } = usarTiendaIdioma();
 
+  // Datos de ejemplo para insumos (usando UUIDs v7 como convención del proyecto)
+  const familiasInsumos: FamiliaInsumo[] = [
+    {
+      id: "018ff0c3-d5a4-7786-b201-8cd7f117a110",
+      nombre: "AUTOADHESIVOS",
+      descripcion: "Materiales autoadhesivos para impresión",
+      activo: true
+    },
+    {
+      id: "018ff0c3-d5a4-7786-b201-8cd7f117a111",
+      nombre: "EMPAQUE",
+      descripcion: "Materiales de empaque y embalaje",
+      activo: true
+    },
+    {
+      id: "018ff0c3-d5a4-7786-b201-8cd7f117a112",
+      nombre: "TINTAS",
+      descripcion: "Tintas para diferentes tipos de impresión",
+      activo: true
+    }
+  ];
+
+  const productosInsumos: ProductoInsumo[] = [
+    {
+      id: "01900001-0001-7b00-b001-100001000001",
+      familia_id: "018ff0c3-d5a4-7786-b201-8cd7f117a110",
+      nombre: "PAPELES",
+      descripcion: "Papeles autoadhesivos",
+      activo: true
+    },
+    {
+      id: "01900001-0002-7b00-b001-100001000002",
+      familia_id: "018ff0c3-d5a4-7786-b201-8cd7f117a110",
+      nombre: "SINTETICOS",
+      descripcion: "Materiales sintéticos autoadhesivos",
+      activo: true
+    },
+    {
+      id: "01900001-0003-7b00-b001-100001000003",
+      familia_id: "018ff0c3-d5a4-7786-b201-8cd7f117a111",
+      nombre: "CAJAS",
+      descripcion: "Cajas de cartón y embalaje",
+      activo: true
+    },
+    {
+      id: "01900001-0004-7b00-b001-100001000004",
+      familia_id: "018ff0c3-d5a4-7786-b201-8cd7f117a112",
+      nombre: "FLEXO AGUA",
+      descripcion: "Tintas flexográficas base agua",
+      activo: true
+    }
+  ];
+
+  // Debug effect para monitorear estado del modal
+  useEffect(() => {
+    console.log('Estado modal familias insumos cambiado:', mostrarModalFamiliasInsumos);
+  }, [mostrarModalFamiliasInsumos]);
+
+  // Effect para sincronizar modal de insumos con la prop
+  useEffect(() => {
+    if (mostrarModalInsumos) {
+      setMostrarModalInsumosLocal(true);
+    } else {
+      setMostrarModalInsumosLocal(false);
+    }
+  }, [mostrarModalInsumos]);
+
   // Función para obtener estadísticas según el rol del usuario
   const obtenerEstadisticas = (): TarjetaDashboard[] => {
     const estadisticasBase = [
       {
-        titulo: obtenerTexto('tareas_activas'),
+        titulo: obtenerTexto('tareas'),
         valor: '1',
         descripcion: obtenerTexto('en_progreso'),
         icono: 'FiActivity',
@@ -73,13 +209,6 @@ const Dashboard: React.FC<DashboardProps> = ({
         icono: 'FiMapPin',
         color: '#e74c3c'
       },
-      {
-        titulo: obtenerTexto('tareas_completadas'),
-        valor: '1',
-        descripcion: obtenerTexto('este_mes'),
-        icono: 'FiCheckCircle',
-        color: '#f39c12'
-      }
     ];
 
     // Agregar estadísticas específicas según el rol
@@ -98,6 +227,20 @@ const Dashboard: React.FC<DashboardProps> = ({
           descripcion: 'Registradas',
           icono: 'FiHome',
           color: '#1abc9c'
+        },
+        {
+          titulo: obtenerTexto('clientes'),
+          valor: '12',
+          descripcion: 'Registrados',
+          icono: 'FiUsers',
+          color: '#2980b9'
+        },
+        {
+          titulo: obtenerTexto('proveedores'),
+          valor: '7',
+          descripcion: 'Registrados',
+          icono: 'FiTruck',
+          color: '#c0392b'
         },
         {
           titulo: 'Tipos Cliente',
@@ -140,6 +283,41 @@ const Dashboard: React.FC<DashboardProps> = ({
           descripcion: 'Definidos',
           icono: 'FiTag',
           color: '#16a085'
+        },
+        {
+          titulo: 'Unidades',
+          valor: '10',
+          descripcion: 'Registradas',
+          icono: 'FiPackage',
+          color: '#f39c12'
+        },
+        {
+          titulo: 'Familias Insumos',
+          valor: '17',
+          descripcion: 'Definidas',
+          icono: 'FiPackage',
+          color: '#8e44ad'
+        },
+        {
+          titulo: 'Productos Insumos',
+          valor: '25',
+          descripcion: 'Registrados',
+          icono: 'FiPackage',
+          color: '#e74c3c'
+        },
+        {
+          titulo: 'Tipos Insumos',
+          valor: '10',
+          descripcion: 'Definidos',
+          icono: 'FiPackage',
+          color: '#2980b9'
+        },
+        {
+          titulo: 'Insumos',
+          valor: '150',
+          descripcion: 'Registrados',
+          icono: 'FiPackage',
+          color: '#16a085'
         }
       );
     }
@@ -152,6 +330,20 @@ const Dashboard: React.FC<DashboardProps> = ({
           descripcion: 'Pendientes',
           icono: 'FiAlertCircle',
           color: '#e67e22'
+        },
+        {
+          titulo: obtenerTexto('clientes'),
+          valor: '12',
+          descripcion: 'Registrados',
+          icono: 'FiUsers',
+          color: '#2980b9'
+        },
+        {
+          titulo: obtenerTexto('proveedores'),
+          valor: '7',
+          descripcion: 'Registrados',
+          icono: 'FiTruck',
+          color: '#c0392b'
         }
       );
     }
@@ -172,114 +364,72 @@ const Dashboard: React.FC<DashboardProps> = ({
       'FiCreditCard': <FiCreditCard />,
       'FiFlag': <FiFlag />,
       'FiTruck': <FiTruck />,
-      'FiTag': <FiTag />
+      'FiTag': <FiTag />,
+      'FiPackage': <FiPackage />
     };
     return iconos[nombreIcono] || <FiActivity />;
   };
 
   // Función para manejar clic en tarjeta
   const manejarClicTarjeta = (tarjeta: TarjetaDashboard) => {
+    console.log('Clic en tarjeta:', tarjeta.titulo);
     setTarjetaSeleccionada(tarjeta);
     
-    // Si es distritos, abrir directamente el modal de distritos
-    if (tarjeta.titulo === obtenerTexto('distritos')) {
-      setMostrarModalDistritos(true);
-    } else if (tarjeta.titulo === obtenerTexto('empleados')) {
-      // Si es empleados, abrir directamente el modal de empleados
-      setMostrarModalEmpleados(true);
-    } else if (tarjeta.titulo === 'Suscriptores') {
-      // Si es suscriptores, abrir directamente el modal de suscriptores
-      setMostrarModalSuscriptoresLocal(true);
-    } else if (tarjeta.titulo === 'Empresas') {
-      // Si es empresas, abrir directamente el modal de empresas
-      setMostrarModalEmpresas(true);
-    } else if (tarjeta.titulo === obtenerTexto('tareas_activas')) {
-      // Si es tareas activas, abrir directamente el modal de tareas
-      setMostrarModalTareas(true);
-    } else if (tarjeta.titulo === 'Tipos Cliente') {
-      // Si es tipos de cliente, abrir directamente el modal de tipos de cliente
-      setMostrarModalTipoClientes(true);
-    } else if (tarjeta.titulo === 'Categorías Cliente') {
-      // Si es categorías cliente, abrir directamente el modal de categorías cliente
-      setMostrarModalCategoriasCliente(true);
-    } else if (tarjeta.titulo === 'Condiciones Pago') {
-      // Si es condiciones de pago, abrir directamente el modal de condiciones de pago
-      setMostrarModalCondicionesPago(true);
-    } else if (tarjeta.titulo === 'Estados Cliente') {
-      // Si es estados de cliente, abrir directamente el modal de estados de cliente
-      setMostrarModalEstadosCliente(true);
-    } else if (tarjeta.titulo === 'Estados Proveedor') {
-      // Si es estados de proveedor, abrir directamente el modal de estados de proveedor
-      setMostrarModalEstadosProveedor(true);
-    } else if (tarjeta.titulo === 'Rubros Cliente') {
-      // Si es rubros de cliente, abrir directamente el modal de rubros de cliente
-      setMostrarModalRubrosCliente(true);
+    // Mapeo de tarjetas a modales correspondientes
+    const mapeoTarjetas: { [key: string]: () => void } = {
+      [obtenerTexto('distritos')]: () => setMostrarModalDistritos(true),
+      [obtenerTexto('empleados')]: () => setMostrarModalEmpleados(true),
+      'Suscriptores': () => setMostrarModalSuscriptoresLocal(true),
+      'Empresas': () => setMostrarModalEmpresas(true),
+      [obtenerTexto('clientes')]: () => setMostrarModalClientes(true),
+      [obtenerTexto('proveedores')]: () => setMostrarModalProveedores(true),
+      [obtenerTexto('tareas')]: () => setMostrarModalTareas(true),
+      'Tipos Cliente': () => setMostrarModalTipoClientes(true),
+      'Categorías Cliente': () => setMostrarModalCategoriasCliente(true),
+      'Condiciones Pago': () => setMostrarModalCondicionesPago(true),
+      'Estados Cliente': () => setMostrarModalEstadosCliente(true),
+      'Estados Proveedor': () => setMostrarModalEstadosProveedor(true),
+      'Rubros Cliente': () => setMostrarModalRubrosCliente(true),
+      'Unidades': () => setMostrarModalUnidades(true),
+      'Familias Insumos': () => setMostrarModalFamiliasInsumos(true),
+      'Productos Insumos': () => setMostrarModalProductosInsumos(true),
+      'Tipos Insumos': () => setMostrarModalTiposInsumos(true),
+      'Insumos': () => setMostrarModalInsumosLocal(true)
+    };
+
+    const abrirModal = mapeoTarjetas[tarjeta.titulo];
+    if (abrirModal) {
+      console.log('Abriendo modal para:', tarjeta.titulo);
+      abrirModal();
     } else {
-      // Para otras tarjetas, abrir el modal de opciones
+      console.log('Abriendo modal de opciones para:', tarjeta.titulo);
       setMostrarModalOpciones(true);
     }
   };
 
-  // Función para cerrar modal de opciones
+  // Funciones para cerrar modales
   const cerrarModalOpciones = () => {
     setMostrarModalOpciones(false);
     setTarjetaSeleccionada(null);
   };
 
-  // Función para cerrar modal de suscriptores (local)
   const cerrarModalSuscriptoresLocal = () => {
     setMostrarModalSuscriptoresLocal(false);
   };
 
-  // Función para cerrar modal de distritos
-  const cerrarModalDistritos = () => {
-    setMostrarModalDistritos(false);
-  };
-
-  // Función para cerrar modal de empleados
-  const cerrarModalEmpleados = () => {
-    setMostrarModalEmpleados(false);
-  };
-
-  // Función para cerrar modal de empresas
-  const cerrarModalEmpresas = () => {
-    setMostrarModalEmpresas(false);
-  };
-
-  // Función para cerrar modal de tareas
-  const cerrarModalTareas = () => {
-    setMostrarModalTareas(false);
-  };
-
-  // Función para cerrar modal de tipos de cliente
-  const cerrarModalTipoClientes = () => {
-    setMostrarModalTipoClientes(false);
-  };
-
-  // Función para cerrar modal de categorías cliente
-  const cerrarModalCategoriasCliente = () => {
-    setMostrarModalCategoriasCliente(false);
-  };
-
-  // Función para cerrar modal de condiciones de pago
-  const cerrarModalCondicionesPago = () => {
-    setMostrarModalCondicionesPago(false);
-  };
-
-  // Función para cerrar modal de estados de cliente
-  const cerrarModalEstadosCliente = () => {
-    setMostrarModalEstadosCliente(false);
-  };
-
-  // Función para cerrar modal de estados de proveedor
-  const cerrarModalEstadosProveedor = () => {
-    setMostrarModalEstadosProveedor(false);
-  };
-
-  // Función para cerrar modal de rubros de cliente
-  const cerrarModalRubrosCliente = () => {
-    setMostrarModalRubrosCliente(false);
-  };
+  const cerrarModalDistritos = () => setMostrarModalDistritos(false);
+  const cerrarModalEmpleados = () => setMostrarModalEmpleados(false);
+  const cerrarModalEmpresas = () => setMostrarModalEmpresas(false);
+  const cerrarModalTareas = () => setMostrarModalTareas(false);
+  const cerrarModalTipoClientes = () => setMostrarModalTipoClientes(false);
+  const cerrarModalCategoriasCliente = () => setMostrarModalCategoriasCliente(false);
+  const cerrarModalCondicionesPago = () => setMostrarModalCondicionesPago(false);
+  const cerrarModalEstadosCliente = () => setMostrarModalEstadosCliente(false);
+  const cerrarModalEstadosProveedor = () => setMostrarModalEstadosProveedor(false);
+  const cerrarModalRubrosCliente = () => setMostrarModalRubrosCliente(false);
+  const cerrarModalUnidades = () => setMostrarModalUnidades(false);
+  const cerrarModalFamiliasInsumos = () => setMostrarModalFamiliasInsumos(false);
+  const cerrarModalTiposInsumos = () => setMostrarModalTiposInsumos(false);
 
   // Función para manejar la selección de Gestor desde el modal de opciones
   const manejarSeleccionarGestor = () => {
@@ -433,7 +583,7 @@ const Dashboard: React.FC<DashboardProps> = ({
         </div>
       )}
 
-      {/* Modal de opciones */}
+      {/* Modales */}
       <ModalOpciones 
         estaAbierto={mostrarModalOpciones}
         cerrarModal={cerrarModalOpciones}
@@ -469,6 +619,18 @@ const Dashboard: React.FC<DashboardProps> = ({
       <EmpresasModal 
         estaAbierto={mostrarModalEmpresas}
         cerrarModal={cerrarModalEmpresas}
+      />
+
+      {/* Modal de clientes */}
+      <ClientesModal 
+        estaAbierto={mostrarModalClientes || mostrarModalClientesProp}
+        cerrarModal={() => { setMostrarModalClientes(false); cerrarModalClientes && cerrarModalClientes(); }}
+      />
+
+      {/* Modal de proveedores */}
+      <ProveedoresModal 
+        estaAbierto={mostrarModalProveedores || mostrarModalProveedoresProp}
+        cerrarModal={() => { setMostrarModalProveedores(false); cerrarModalProveedores && cerrarModalProveedores(); }}
       />
 
       {/* Modal de tareas */}
@@ -511,6 +673,38 @@ const Dashboard: React.FC<DashboardProps> = ({
       <RubrosClienteModal
         estaAbierto={mostrarModalRubrosCliente}
         cerrarModal={cerrarModalRubrosCliente}
+      />
+
+      {/* Modal de unidades */}
+      <UnidadesModal
+        estaAbierto={mostrarModalUnidades}
+        cerrarModal={cerrarModalUnidades}
+      />
+
+      {/* Modal de familias de insumos */}
+      <FamiliasInsumosModal
+        estaAbierto={mostrarModalFamiliasInsumos}
+        cerrarModal={cerrarModalFamiliasInsumos}
+      />
+
+      {/* Modal de productos de insumos */}
+      <ProductosInsumosModal
+        estaAbierto={mostrarModalProductosInsumos || mostrarModalProductosInsumosProp}
+        cerrarModal={() => { setMostrarModalProductosInsumos(false); cerrarModalProductosInsumos && cerrarModalProductosInsumos(); }}
+      />
+
+      {/* Modal de tipos de insumos */}
+      <TiposInsumosModal
+        isOpen={mostrarModalTiposInsumos}
+        onClose={cerrarModalTiposInsumos}
+        familias={familiasInsumos}
+        productos={productosInsumos}
+      />
+
+      {/* Modal de insumos */}
+      <InsumosModal
+        estaAbierto={mostrarModalInsumosLocal}
+        cerrarModal={() => { setMostrarModalInsumosLocal(false); cerrarModalInsumos && cerrarModalInsumos(); }}
       />
     </div>
   );

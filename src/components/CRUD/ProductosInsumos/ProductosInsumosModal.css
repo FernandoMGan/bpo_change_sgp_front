@@ -1,0 +1,343 @@
+@import '../shared/ModalMainStyles.css';
+
+.productos-insumos-content { max-width: 1200px; }
+
+.productos-insumos-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 20px 24px; 
+  border-bottom: 1px solid #e5e7eb; 
+  background: var(--background-color-titules); 
+  color: white; 
+}
+
+.productos-insumos-header h1 { 
+  margin: 0; 
+  font-size: 1.5rem; 
+  font-weight: 600; 
+}
+
+.cerrar-boton { 
+  background: rgba(255,255,255,0.1); 
+  border: none; 
+  color: white; 
+  font-size: 1.5rem; 
+  cursor: pointer; 
+  padding: 8px; 
+  border-radius: 6px; 
+  transition: all .2s; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  min-width: 40px; 
+  min-height: 40px; 
+}
+
+.cerrar-boton:hover { 
+  background: rgba(255,255,255,0.2); 
+  transform: scale(1.05); 
+}
+
+.productos-insumos-herramientas { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 20px 24px; 
+  border-bottom: 1px solid #e5e7eb; 
+  background: #f9fafb; 
+}
+
+.busqueda-container { 
+  position: relative; 
+  flex: 1; 
+  max-width: 400px; 
+}
+
+.busqueda-icono { 
+  position: absolute; 
+  left: 12px; 
+  top: 50%; 
+  transform: translateY(-50%); 
+  color: #6b7280; 
+  font-size: 1.1rem; 
+}
+
+.busqueda-input { 
+  width: 100%; 
+  padding: 10px 12px 10px 40px; 
+  border: 1px solid #d1d5db; 
+  border-radius: 6px; 
+  font-size: .9rem; 
+  transition: border-color .2s, box-shadow .2s; 
+  box-sizing: border-box; 
+}
+
+.busqueda-input:focus { 
+  outline: none; 
+  border-color: #667eea; 
+  box-shadow: 0 0 0 3px rgba(102,126,234,.1); 
+}
+
+.nuevo-boton { 
+  background: #667eea; 
+  color: #fff; 
+  border: none; 
+  padding: 10px 20px; 
+  border-radius: 6px; 
+  font-size: .9rem; 
+  font-weight: 500; 
+  cursor: pointer; 
+  transition: background-color .2s; 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  margin-left: 16px; 
+}
+
+.nuevo-boton:hover { 
+  background: #5a6fd8; 
+}
+
+.filtros-container { 
+  display: flex; 
+  gap: 12px; 
+  padding: 16px 24px; 
+  border-bottom: 1px solid #e5e7eb; 
+  background: #f9fafb; 
+}
+
+.filtro-boton { 
+  background: #fff; 
+  border: 1px solid #d1d5db; 
+  padding: 8px 16px; 
+  border-radius: 6px; 
+  font-size: .9rem; 
+  font-weight: 500; 
+  cursor: pointer; 
+  transition: all .2s; 
+  color: #374151; 
+}
+
+.filtro-boton:hover { 
+  border-color: #667eea; 
+  color: #667eea; 
+}
+
+.filtro-boton.activo { 
+  background: #667eea; 
+  border-color: #667eea; 
+  color: #fff; 
+}
+
+.tabla-container { 
+  padding: 24px; 
+  max-height: calc(90vh - 280px); 
+  overflow-y: auto; 
+}
+
+.tabla-seccion { 
+  margin-bottom: 32px; 
+}
+
+.tabla-titulo { 
+  font-size: 1.1rem; 
+  font-weight: 600; 
+  color: #374151; 
+  margin-bottom: 16px; 
+  padding-bottom: 8px; 
+  border-bottom: 2px solid #e5e7eb; 
+}
+
+/* Estilos específicos para la tabla de productos de insumos */
+.productos-insumos-tabla { 
+  width: 100%; 
+  border-collapse: collapse; 
+  background: white; 
+  border-radius: 8px; 
+  overflow: hidden; 
+  box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06); 
+}
+
+.productos-insumos-tabla thead { 
+  background: var(--background-color-tablas-cabecera); 
+  color: white; 
+}
+
+.productos-insumos-tabla th { 
+  padding: 12px 16px; 
+  text-align: left; 
+  font-weight: 600; 
+  font-size: .9rem; 
+}
+
+.productos-insumos-tabla td { 
+  padding: 12px 16px; 
+  border-bottom: 1px solid #e5e7eb; 
+  font-size: .9rem; 
+  color: #374151; 
+}
+
+.productos-insumos-tabla tbody tr:hover { 
+  background: #f9fafb; 
+}
+
+.acciones-botones { 
+  display: flex; 
+  gap: 8px; 
+}
+
+.accion-boton { 
+  background: none; 
+  border: none; 
+  padding: 6px; 
+  border-radius: 4px; 
+  cursor: pointer; 
+  transition: background-color .2s; 
+  font-size: 1rem; 
+}
+
+.accion-boton.editar { 
+  color: #667eea; 
+}
+
+.accion-boton.editar:hover { 
+  background: rgba(102,126,234,.1); 
+}
+
+.accion-boton.eliminar { 
+  color: #ef4444; 
+}
+
+.accion-boton.eliminar:hover { 
+  background: rgba(239,68,68,.1); 
+}
+
+.sin-resultados { 
+  text-align: center; 
+  padding: 40px 20px; 
+  color: #6b7280; 
+}
+
+/* Estilos para la columna ID en la tabla */
+.id-cell {
+  max-width: 120px;
+  width: 120px;
+}
+
+.id-text {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8em;
+  color: #6c757d;
+  cursor: help;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.id-text:hover {
+  color: #495057;
+}
+
+/* Estilos para el header del formulario */
+.BackGroundColorForm {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Estilos para los títulos de las tablas */
+.BackGroundColorTitules {
+  background: var(--background-color-titules) !important;
+  color: white !important;
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+}
+
+.BackGroundColorTablasCabecera {
+  background: var(--background-color-tablas-cabecera) !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .productos-insumos-header { 
+    padding: 16px 20px; 
+  }
+  
+  .productos-insumos-header h1 { 
+    font-size: 1.25rem; 
+  }
+  
+  .productos-insumos-herramientas { 
+    flex-direction: column; 
+    gap: 16px; 
+    align-items: stretch; 
+    padding: 16px 20px; 
+  }
+  
+  .busqueda-container { 
+    max-width: none; 
+  }
+  
+  .nuevo-boton { 
+    margin-left: 0; 
+    justify-content: center; 
+  }
+  
+  .filtros-container { 
+    flex-direction: column; 
+    padding: 12px 20px; 
+  }
+  
+  .tabla-container { 
+    padding: 16px 20px; 
+  }
+  
+  .productos-insumos-tabla { 
+    display: block; 
+    overflow-x: auto; 
+  }
+  
+  .productos-insumos-tabla thead, 
+  .productos-insumos-tabla tbody, 
+  .productos-insumos-tabla tr, 
+  .productos-insumos-tabla th, 
+  .productos-insumos-tabla td { 
+    display: block; 
+  }
+  
+  .productos-insumos-tabla thead tr { 
+    position: absolute; 
+    top: -9999px; 
+    left: -9999px; 
+  }
+  
+  .productos-insumos-tabla tr { 
+    border: 1px solid #e5e7eb; 
+    margin-bottom: 8px; 
+    border-radius: 6px; 
+    padding: 8px; 
+  }
+  
+  .productos-insumos-tabla td { 
+    border: none; 
+    position: relative; 
+    padding-left: 50%; 
+    text-align: left; 
+  }
+  
+  .productos-insumos-tabla td:before { 
+    content: attr(data-label); 
+    position: absolute; 
+    left: 8px; 
+    width: 45%; 
+    padding-right: 8px; 
+    white-space: nowrap; 
+    font-weight: 600; 
+    color: #374151; 
+  }
+  
+  .acciones-botones { 
+    justify-content: center; 
+    margin-top: 8px; 
+  }
+}

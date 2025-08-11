@@ -8,9 +8,11 @@ import ModalLogin from './components/ModalLogin/ModalLogin';
 import Sidebar from './components/Sidebar/Sidebar';
 import Dashboard from './components/Dashboard/Dashboard';
 import LandingPage from './pages/LandingPage/LandingPage';
+
 import { usarTiendaAutenticacion } from './store/tiendaAutenticacion';
 import { usarTiendaIdioma } from './store/tiendaIdioma';
 import './App.css';
+
 
 // Componente para rutas protegidas
 const RutaProtegida: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -28,19 +30,57 @@ const RutaProtegida: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 const LayoutDashboard: React.FC = () => {
   const location = useLocation();
   const [mostrarModalSuscriptores, setMostrarModalSuscriptores] = useState(false);
+  const [mostrarModalClientes, setMostrarModalClientes] = useState(false);
+  const [mostrarModalProveedores, setMostrarModalProveedores] = useState(false);
+  const [mostrarModalProductosInsumos, setMostrarModalProductosInsumos] = useState(false);
+  const [mostrarModalInsumos, setMostrarModalInsumos] = useState(false);
 
   // Efecto para detectar cambios en la ruta y abrir modales correspondientes
   useEffect(() => {
     if (location.pathname === '/suscriptores') {
       setMostrarModalSuscriptores(true);
+    } else if (location.pathname === '/clientes') {
+      setMostrarModalClientes(true);
+    } else if (location.pathname === '/proveedores') {
+      setMostrarModalProveedores(true);
+    } else if (location.pathname === '/productos-insumos') {
+      setMostrarModalProductosInsumos(true);
+    } else if (location.pathname === '/insumos') {
+      setMostrarModalInsumos(true);
     } else {
       setMostrarModalSuscriptores(false);
+      setMostrarModalClientes(false);
+      setMostrarModalProveedores(false);
+      setMostrarModalProductosInsumos(false);
+      setMostrarModalInsumos(false);
     }
   }, [location.pathname]);
 
   // Función para cerrar el modal de suscriptores
   const cerrarModalSuscriptores = () => {
     setMostrarModalSuscriptores(false);
+    // Redirigir de vuelta al dashboard
+    window.history.pushState({}, '', '/dashboard');
+  };
+
+  const cerrarModalClientes = () => {
+    setMostrarModalClientes(false);
+    window.history.pushState({}, '', '/dashboard');
+  };
+
+  const cerrarModalProveedores = () => {
+    setMostrarModalProveedores(false);
+    window.history.pushState({}, '', '/dashboard');
+  };
+
+  const cerrarModalProductosInsumos = () => {
+    setMostrarModalProductosInsumos(false);
+    // Redirigir de vuelta al dashboard
+    window.history.pushState({}, '', '/dashboard');
+  };
+
+  const cerrarModalInsumos = () => {
+    setMostrarModalInsumos(false);
     // Redirigir de vuelta al dashboard
     window.history.pushState({}, '', '/dashboard');
   };
@@ -52,6 +92,14 @@ const LayoutDashboard: React.FC = () => {
         <Dashboard 
           mostrarModalSuscriptores={mostrarModalSuscriptores}
           cerrarModalSuscriptores={cerrarModalSuscriptores}
+          mostrarModalClientes={mostrarModalClientes}
+          cerrarModalClientes={cerrarModalClientes}
+          mostrarModalProveedores={mostrarModalProveedores}
+          cerrarModalProveedores={cerrarModalProveedores}
+          mostrarModalProductosInsumos={mostrarModalProductosInsumos}
+          cerrarModalProductosInsumos={cerrarModalProductosInsumos}
+          mostrarModalInsumos={mostrarModalInsumos}
+          cerrarModalInsumos={cerrarModalInsumos}
         />
       </div>
     </div>
@@ -137,6 +185,40 @@ const App: React.FC = () => {
                 </RutaProtegida>
               } 
             />
+            <Route 
+              path="/clientes" 
+              element={
+                <RutaProtegida>
+                  <LayoutDashboard />
+                </RutaProtegida>
+              } 
+            />
+            <Route 
+              path="/proveedores" 
+              element={
+                <RutaProtegida>
+                  <LayoutDashboard />
+                </RutaProtegida>
+              } 
+            />
+            
+            <Route 
+              path="/productos-insumos" 
+              element={
+                <RutaProtegida>
+                  <LayoutDashboard />
+                </RutaProtegida>
+              } 
+            />
+            
+            <Route 
+              path="/insumos" 
+              element={
+                <RutaProtegida>
+                  <LayoutDashboard />
+                </RutaProtegida>
+              } 
+            />
             
             <Route 
               path="/distritos" 
@@ -193,6 +275,8 @@ const App: React.FC = () => {
                 )
               } 
             />
+            
+
             
             {/* Ruta por defecto - redirigir a inicio */}
             <Route path="*" element={<Navigate to="/" replace />} />

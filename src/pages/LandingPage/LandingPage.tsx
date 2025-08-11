@@ -53,6 +53,9 @@ const LandingPage: React.FC = () => {
               >
                 {obtenerTexto('ver_servicios')}
               </button>
+              <Link to="/test-familias" className="boton-primario" style={{ backgroundColor: '#28a745' }}>
+                🧪 Test Familias de Insumos
+              </Link>
             </div>
           </div>
           <div className="hero-imagen">

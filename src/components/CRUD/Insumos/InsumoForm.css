@@ -1,0 +1,489 @@
+/* Estilos del formulario de insumos */
+.insumo-form-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.insumo-form-content {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 1200px;
+  max-height: 95vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+/* Header del formulario */
+.form-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px 30px;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.form-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.cerrar-boton {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.cerrar-boton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* Formulario */
+.insumo-form {
+  padding: 30px;
+}
+
+/* Secciones del formulario */
+.form-seccion {
+  margin-bottom: 30px;
+  padding: 25px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+}
+
+.seccion-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #495057;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.seccion-icono {
+  color: #667eea;
+  font-size: 1.4rem;
+}
+
+/* Grid del formulario */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-grupo-completo {
+  grid-column: 1 / -1;
+}
+
+.form-grupo-checkbox {
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+/* Labels */
+.form-grupo label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-icono {
+  color: #667eea;
+  font-size: 1rem;
+}
+
+/* Inputs y selects */
+.form-input,
+.form-select {
+  padding: 12px 16px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-input:hover,
+.form-select:hover {
+  border-color: #adb5bd;
+}
+
+/* Input con botón (para código nemotécnico) */
+.input-con-boton {
+  display: flex;
+  gap: 8px;
+}
+
+.input-con-boton .form-input {
+  flex: 1;
+}
+
+.boton-generar {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  min-width: 48px;
+}
+
+.boton-generar:hover {
+  background: #5a6268;
+  transform: scale(1.05);
+}
+
+/* Checkbox personalizado */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.checkbox-label:hover {
+  background-color: #e9ecef;
+}
+
+.form-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #667eea;
+  cursor: pointer;
+}
+
+.checkbox-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+/* Botones de acción */
+.form-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #e9ecef;
+  margin-top: 30px;
+}
+
+.boton-cancelar {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.boton-cancelar:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+}
+
+.boton-guardar {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.boton-guardar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.boton-icono {
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .insumo-form-content {
+    max-width: 95vw;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .insumo-form-container {
+    padding: 10px;
+  }
+  
+  .insumo-form {
+    padding: 20px;
+  }
+  
+  .form-seccion {
+    padding: 20px;
+  }
+  
+  .form-header {
+    padding: 15px 20px;
+  }
+  
+  .form-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .seccion-titulo {
+    font-size: 1.1rem;
+  }
+  
+  .form-acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .boton-cancelar,
+  .boton-guardar {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .insumo-form {
+    padding: 15px;
+  }
+  
+  .form-seccion {
+    padding: 15px;
+  }
+  
+  .form-grid {
+    gap: 15px;
+  }
+  
+  .form-input,
+  .form-select {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  
+  .seccion-titulo {
+    font-size: 1rem;
+  }
+}
+
+/* Scrollbar personalizado */
+.insumo-form-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.insumo-form-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.insumo-form-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.insumo-form-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Estados de validación */
+.form-input:invalid,
+.form-select:invalid {
+  border-color: #dc3545;
+}
+
+.form-input:invalid:focus,
+.form-select:invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Animaciones */
+.form-seccion {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover effects para secciones */
+.form-seccion:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+/* Estilos para campos requeridos */
+.form-grupo label:has(+ .form-input[required])::after,
+.form-grupo label:has(+ .form-select[required])::after {
+  content: " *";
+  color: #dc3545;
+  font-weight: bold;
+}
+
+/* Estilos para campos deshabilitados */
+.form-input:disabled,
+.form-select:disabled {
+  background-color: #f8f9fa;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Estilos para campos de solo lectura */
+.form-input[readonly] {
+  background-color: #f8f9fa;
+  color: #495057;
+}
+
+/* Estilos para campos con error */
+.form-input.error,
+.form-select.error {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+}
+
+.form-input.error:focus,
+.form-select.error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Mensajes de error */
+.error-message {
+  color: #dc3545;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Estilos para tooltips */
+.form-grupo label[title] {
+  cursor: help;
+  position: relative;
+}
+
+.form-grupo label[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  background: #333;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  z-index: 1000;
+  margin-bottom: 5px;
+}
+
+/* Estilos para campos de fecha */
+.form-input[type="date"] {
+  font-family: inherit;
+}
+
+/* Estilos para campos numéricos */
+.form-input[type="number"] {
+  font-family: inherit;
+}
+
+/* Estilos para campos de texto largo */
+.form-input[type="text"]:not([maxlength]) {
+  min-height: 48px;
+}
+
+/* Estilos para selects con opciones largas */
+.form-select option {
+  padding: 8px;
+}
+
+/* Estilos para grupos de campos relacionados */
+.form-grupo-relacionado {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.form-grupo-relacionado .form-grupo:last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}

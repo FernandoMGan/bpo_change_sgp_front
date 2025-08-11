@@ -254,6 +254,66 @@ export interface RubroCliente {
   activo: boolean;     // BOOLEAN
 }
 
+// Unidad de medida
+export interface Unidad {
+  id: string;          // UUIDv7 autogenerado
+  nombre: string;      // VARCHAR(25) - Nombre de la unidad
+  simbolo: string;     // VARCHAR(5) - Símbolo de la unidad (ej: kg, m, l)
+  descripcion: string; // VARCHAR(100) - Descripción de la unidad
+  activo: boolean;     // BOOLEAN - Si está activa
+}
+
+// Familia de Insumo
+export interface FamiliaInsumo {
+  id: string;
+  nombre: string;
+  activo: boolean;
+}
+
+// Producto de Insumo
+export interface ProductoInsumo {
+  id: string;          // UUIDv7 autogenerado
+  familia_id: string;  // Referencia a FamiliaInsumo
+  nombre: string;      // VARCHAR(25)
+  activo: boolean;     // Si está activo
+}
+
+export interface TipoInsumo {
+  id: string;          // UUIDv7 autogenerado
+  familia_id: string;  // Referencia a FamiliaInsumo
+  producto_id: string; // Referencia a ProductoInsumo
+  nombre: string;      // VARCHAR(50)
+  activo: boolean;     // Si está activo
+}
+
+// Insumo
+export interface Insumo {
+  id: string;                    // UUIDv7 autogenerado
+  codigo_barras: string;         // VARCHAR(20)
+  codigo_nemotecnico: string;    // VARCHAR(25)
+  descripcion: string;           // VARCHAR(100)
+  familia_id: string;            // UUIDv7 - Referencia a FamiliaInsumo
+  producto_id: string;           // UUIDv7 - Referencia a ProductoInsumo
+  tipo_articulo_id: string;      // UUIDv7 - Referencia a TipoInsumo
+  lista_destino: 'Articulos' | 'Insumos' | 'Materias Primas';
+  tamano_impresion: 'Rotulo 1 1/4 Pulg' | 'Rotulo 3 1/2 Pulg' | 'Rotulo 5 1/2 Pulg';
+  unidad_compra: string;         // UUIDv7 - Referencia a Unidad
+  unidad_stock: string;          // UUIDv7 - Referencia a Unidad
+  constante_conversion: number;  // DECIMAL(10,6)
+  stock_actual: number;          // DECIMAL(12,4)
+  stock_ok: number;              // DECIMAL(12,4)
+  stock_compromiso: number;      // DECIMAL(12,4)
+  stock_proceso: number;         // DECIMAL(12,4)
+  stock_minimo: number;          // DECIMAL(12,4)
+  stock_reposicion: number;      // DECIMAL(12,4)
+  stock_punto_pedido: number;    // DECIMAL(12,4)
+  ultima_entrega_cnt: number;    // DECIMAL(12,4)
+  ultima_entrega_fecha: Date;    // DATE
+  proxima_entrega_cnt: number;   // DECIMAL(12,4)
+  proxima_entrega_fecha: Date;   // DATE
+  activo: boolean;               // BOOLEAN
+}
+
 // ========================================
 // TIPOS PARA EL DASHBOARD
 // ========================================

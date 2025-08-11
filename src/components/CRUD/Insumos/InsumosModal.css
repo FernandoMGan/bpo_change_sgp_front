@@ -1,0 +1,456 @@
+/* Estilos del modal de insumos */
+.insumos-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.insumos-content {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 1400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+/* Header del modal */
+.insumos-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px 30px;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.insumos-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.cerrar-boton {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.cerrar-boton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* Barra de herramientas */
+.insumos-herramientas {
+  padding: 20px 30px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.busqueda-container {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.busqueda-icono {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  font-size: 1.1rem;
+}
+
+.busqueda-input {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.busqueda-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.nuevo-boton {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nuevo-boton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Filtros */
+.filtros-container {
+  padding: 20px 30px;
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filtro-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filtro-grupo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.filtro-select {
+  padding: 8px 12px;
+  border: 2px solid #e9ecef;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: white;
+  min-width: 150px;
+}
+
+.filtro-select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.filtro-boton {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.filtro-boton:hover {
+  background: #5a6268;
+}
+
+.filtro-boton.activo {
+  background: #007bff;
+}
+
+/* Contenedor de tablas */
+.tabla-container {
+  padding: 20px 30px;
+}
+
+.tabla-seccion {
+  margin-bottom: 30px;
+}
+
+.tabla-titulo {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.tabla-inactivos .tabla-titulo {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+}
+
+/* Tabla de insumos */
+.insumos-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.insumos-tabla th {
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.insumos-tabla td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: top;
+}
+
+.insumos-tabla tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Estilos para códigos */
+.insumo-codigos {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.codigo-barras,
+.codigo-nemotecnico {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.codigo-barras {
+  font-weight: 600;
+  color: #495057;
+}
+
+.codigo-nemotecnico {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+.codigo-icono {
+  color: #667eea;
+  font-size: 1rem;
+}
+
+/* Descripción */
+.insumo-descripcion {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Badges de lista destino y tamaño impresión */
+.lista-destino-badge,
+.tamano-impresion-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  text-align: center;
+  min-width: 80px;
+}
+
+/* Información de stock */
+.stock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stock-actual {
+  font-weight: 600;
+  color: #28a745;
+  font-size: 0.95rem;
+}
+
+.stock-compromiso {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+.stock-minimo {
+  text-align: center;
+}
+
+.stock-valor {
+  font-weight: 600;
+  color: #dc3545;
+  font-size: 0.95rem;
+}
+
+/* Información de entrega */
+.entrega-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+}
+
+.entrega-cantidad {
+  font-weight: 600;
+  color: #007bff;
+  font-size: 0.95rem;
+}
+
+.entrega-fecha {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+/* Botones de acción */
+.acciones-botones {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.accion-boton {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.accion-boton.editar {
+  background: #007bff;
+  color: white;
+}
+
+.accion-boton.editar:hover {
+  background: #0056b3;
+  transform: scale(1.1);
+}
+
+.accion-boton.eliminar {
+  background: #dc3545;
+  color: white;
+}
+
+.accion-boton.eliminar:hover {
+  background: #c82333;
+  transform: scale(1.1);
+}
+
+/* Sin resultados */
+.sin-resultados {
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .insumos-content {
+    max-width: 95vw;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .insumos-container {
+    padding: 10px;
+  }
+  
+  .insumos-herramientas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .busqueda-container {
+    max-width: none;
+  }
+  
+  .filtros-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filtro-select {
+    min-width: auto;
+  }
+  
+  .insumos-tabla {
+    font-size: 0.85rem;
+  }
+  
+  .insumos-tabla th,
+  .insumos-tabla td {
+    padding: 10px 8px;
+  }
+  
+  .acciones-botones {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .accion-boton {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Scrollbar personalizado */
+.insumos-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.insumos-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.insumos-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.insumos-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

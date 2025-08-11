@@ -10,7 +10,8 @@ import {
   FiList, 
   FiStar,
   FiChevronDown,
-  FiChevronRight
+  FiChevronRight,
+  FiPackage
 } from 'react-icons/fi';
 import { usarTiendaAutenticacion } from '../../store/tiendaAutenticacion';
 import { usarTiendaIdioma } from '../../store/tiendaIdioma';
@@ -65,10 +66,42 @@ const Sidebar: React.FC = () => {
         visiblePara: ['admin', 'gerencia']
       },
       {
+        id: 'clientes',
+        titulo: obtenerTexto('clientes') || 'Clientes',
+        icono: 'FiUsers',
+        ruta: '/clientes',
+        seccion: 'maestros_gerencia',
+        visiblePara: ['admin', 'gerencia']
+      },
+      {
+        id: 'proveedores',
+        titulo: obtenerTexto('proveedores') || 'Proveedores',
+        icono: 'FiTruck',
+        ruta: '/proveedores',
+        seccion: 'maestros_gerencia',
+        visiblePara: ['admin', 'gerencia']
+      },
+      {
         id: 'distritos',
         titulo: obtenerTexto('distritos'),
         icono: 'FiMapPin',
         ruta: '/distritos',
+        seccion: 'maestros_gerencia',
+        visiblePara: ['admin', 'gerencia']
+      },
+      {
+        id: 'productos_insumos',
+        titulo: obtenerTexto('productos_insumos'),
+        icono: 'FiPackage',
+        ruta: '/productos-insumos',
+        seccion: 'maestros_gerencia',
+        visiblePara: ['admin', 'gerencia']
+      },
+      {
+        id: 'insumos',
+        titulo: 'Insumos',
+        icono: 'FiPackage',
+        ruta: '/insumos',
         seccion: 'maestros_gerencia',
         visiblePara: ['admin', 'gerencia']
       },
@@ -121,7 +154,8 @@ const Sidebar: React.FC = () => {
       'FiBuilding': <FiHome />,
       'FiMapPin': <FiMapPin />,
       'FiList': <FiList />,
-      'FiStar': <FiStar />
+      'FiStar': <FiStar />,
+      'FiPackage': <FiPackage />
     };
     return iconos[nombreIcono] || <FiHome />;
   };

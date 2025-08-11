@@ -4,13 +4,18 @@
 .empleados-container,
 .distritos-container,
 .empresas-container,
+.clientes-container,
+.proveedores-container,
+.unidades-container,
 .tareas-container,
 .suscriptores-container,
 .tipo-clientes-container,
 .categorias-cliente-container,
 .condiciones-pago-container,
 .estados-cliente-container,
-.estados-proveedor-container {
+.estados-proveedor-container,
+.familias-insumos-container,
+.productos-insumos-container {
   position: fixed;
   top: 0;
   left: 0;
@@ -27,13 +32,18 @@
 .empleados-content,
 .distritos-content,
 .empresas-content,
+.clientes-content,
+.proveedores-content,
+.unidades-content,
 .tareas-content,
 .suscriptores-content,
 .tipo-clientes-content,
 .categorias-cliente-content,
 .condiciones-pago-content,
 .estados-cliente-content,
-.estados-proveedor-content {
+.estados-proveedor-content,
+.familias-insumos-content,
+.productos-insumos-content {
   background: white;
   border-radius: 12px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
@@ -49,13 +59,18 @@
 .empleados-header,
 .distritos-header,
 .empresas-header,
+.clientes-header,
+.proveedores-header,
+.unidades-header,
 .tareas-header,
 .suscriptores-header,
 .tipo-clientes-header,
 .categorias-cliente-header,
 .condiciones-pago-header,
 .estados-cliente-header,
-.estados-proveedor-header {
+.estados-proveedor-header,
+.familias-insumos-header,
+.productos-insumos-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -68,13 +83,18 @@
 .empleados-header h1,
 .distritos-header h1,
 .empresas-header h1,
+.clientes-header h1,
+.proveedores-header h1,
+.unidades-header h1,
 .tareas-header h1,
 .suscriptores-header h1,
 .tipo-clientes-header h1,
 .categorias-cliente-header h1,
 .condiciones-pago-header h1,
 .estados-cliente-header h1,
-.estados-proveedor-header h1 {
+.estados-proveedor-header h1,
+.familias-insumos-header h1,
+.productos-insumos-header h1 {
   margin: 0;
   color: #ffffff;
   font-size: 24px;
@@ -85,6 +105,10 @@
 .empleados-herramientas,
 .distritos-herramientas,
 .empresas-herramientas,
+.clientes-herramientas,
+.familias-insumos-herramientas,
+.productos-insumos-herramientas,
+.proveedores-herramientas,
 .tareas-herramientas,
 .suscriptores-herramientas,
 .tipo-clientes-herramientas,
@@ -214,7 +238,9 @@
 .categorias-cliente-tabla,
 .condiciones-pago-tabla,
 .estados-cliente-tabla,
-.estados-proveedor-tabla {
+.estados-proveedor-tabla,
+.familias-insumos-tabla,
+.productos-insumos-tabla {
   width: 100%;
   border-collapse: collapse;
   background: white;
@@ -229,10 +255,13 @@
 .tareas-tabla thead,
 .suscriptores-tabla thead,
 .tipo-clientes-tabla thead,
+.tipo-clientes-tabla thead,
 .categorias-cliente-tabla thead,
 .condiciones-pago-tabla thead,
 .estados-cliente-tabla thead,
-.estados-proveedor-tabla thead {
+.estados-proveedor-tabla thead,
+.familias-insumos-tabla thead,
+.productos-insumos-tabla thead {
   background: #f8f9fa;
 }
 
@@ -245,7 +274,9 @@
 .categorias-cliente-tabla th,
 .condiciones-pago-tabla th,
 .estados-cliente-tabla th,
-.estados-proveedor-tabla th {
+.estados-proveedor-tabla th,
+.familias-insumos-tabla th,
+.productos-insumos-tabla th {
   padding: 15px 12px;
   text-align: left;
   font-weight: 600;
@@ -263,7 +294,9 @@
 .categorias-cliente-tabla td,
 .condiciones-pago-tabla td,
 .estados-cliente-tabla td,
-.estados-proveedor-tabla td {
+.estados-proveedor-tabla td,
+.familias-insumos-tabla td,
+.productos-insumos-tabla td {
   padding: 12px;
   border-bottom: 1px solid #e1e5e9;
   font-size: 14px;
@@ -278,7 +311,9 @@
 .categorias-cliente-tabla tbody tr:hover,
 .condiciones-pago-tabla tbody tr:hover,
 .estados-cliente-tabla tbody tr:hover,
-.estados-proveedor-tabla tbody tr:hover {
+.estados-proveedor-tabla tbody tr:hover,
+.familias-insumos-tabla tbody tr:hover,
+.productos-insumos-tabla tbody tr:hover {
   background: #f8f9fa;
 }
 
@@ -447,7 +482,9 @@
   .categorias-cliente-container,
   .condiciones-pago-container,
   .estados-cliente-container,
-  .estados-proveedor-container {
+  .estados-proveedor-container,
+  .familias-insumos-container,
+  .productos-insumos-container {
     padding: 10px;
   }
   
@@ -460,7 +497,8 @@
   .categorias-cliente-content,
   .condiciones-pago-content,
   .estados-cliente-content,
-  .estados-proveedor-content {
+  .estados-proveedor-content,
+  .familias-insumos-content {
     max-height: 95vh;
   }
   
@@ -473,7 +511,8 @@
   .categorias-cliente-header,
   .condiciones-pago-header,
   .estados-cliente-header,
-  .estados-proveedor-header {
+  .estados-proveedor-header,
+  .familias-insumos-header {
     padding: 15px 20px;
   }
   
@@ -486,7 +525,8 @@
   .categorias-cliente-header h1,
   .condiciones-pago-header h1,
   .estados-cliente-header h1,
-  .estados-proveedor-header h1 {
+  .estados-proveedor-header h1,
+  .familias-insumos-header h1 {
     font-size: 20px;
   }
   
@@ -499,7 +539,8 @@
   .categorias-cliente-herramientas,
   .condiciones-pago-herramientas,
   .estados-cliente-herramientas,
-  .estados-proveedor-herramientas {
+  .estados-proveedor-herramientas,
+  .familias-insumos-herramientas {
     flex-direction: column;
     gap: 15px;
     padding: 15px 20px;
@@ -528,7 +569,8 @@
   .categorias-cliente-tabla,
   .condiciones-pago-tabla,
   .estados-cliente-tabla,
-  .estados-proveedor-tabla {
+  .estados-proveedor-tabla,
+  .familias-insumos-tabla {
     font-size: 12px;
   }
   
@@ -551,7 +593,9 @@
   .estados-cliente-tabla th,
   .estados-cliente-tabla td,
   .estados-proveedor-tabla th,
-  .estados-proveedor-tabla td {
+  .estados-proveedor-tabla td,
+  .familias-insumos-tabla th,
+  .familias-insumos-tabla td {
     padding: 8px 6px;
   }
 } 
@@ -565,4 +609,15 @@
 .rubros-cliente-tabla { width:100%; border-collapse:collapse; background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.1); }
 .rubros-cliente-tabla thead { background:#f8f9fa; }
 .rubros-cliente-tabla th { padding:15px 12px; text-align:left; font-weight:600; color:#333; border-bottom:2px solid #e1e5e9; font-size:14px; }
-.rubros-cliente-tabla td { padding:12px; border-bottom:1px solid #e1e5e9; font-size:14px; } 
+.rubros-cliente-tabla td { padding:12px; border-bottom:1px solid #e1e5e9; font-size:14px; }
+
+/* Agregar clases para familias de insumos */
+.familias-insumos-container { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0, 0, 0, 0.5); display:flex; justify-content:center; align-items:center; z-index:1000; padding:20px; }
+.familias-insumos-content { background:white; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,.1); width:100%; max-width:1200px; max-height:90vh; overflow:hidden; display:flex; flex-direction:column; }
+.familias-insumos-header { display:flex; justify-content:space-between; align-items:center; padding:20px 30px; border-bottom:1px solid #e1e5e9; background:var(--background-color-titules); color:white; }
+.familias-insumos-header h1 { margin:0; color:white; font-size:24px; font-weight:600; }
+.familias-insumos-herramientas { display:flex; justify-content:space-between; align-items:center; padding:20px 30px; background:white; border-bottom:1px solid #e1e5e9; gap:20px; }
+.familias-insumos-tabla { width:100%; border-collapse:collapse; background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.1); }
+.familias-insumos-tabla thead { background:var(--background-color-tablas-cabecera); color:white; }
+.familias-insumos-tabla th { padding:15px 12px; text-align:left; font-weight:600; color:white; border-bottom:2px solid #e1e5e9; font-size:14px; }
+.familias-insumos-tabla td { padding:12px; border-bottom:1px solid #e1e5e9; font-size:14px; } 
