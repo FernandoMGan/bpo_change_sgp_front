@@ -248,9 +248,10 @@ Cada componente incluye:
 
 ## 📞 Contacto
 
-- **Email**: info@bpochange.com
-- **Teléfono**: +54 11 1234-5678
-- **Dirección**: Av. Corrientes 1234, CABA, Argentina
+- **Desarrollador**: Fernando Martin Gan
+- **Email**: fmgsch@gmail.com
+- **Teléfono**: +54 297 521 3076
+- **Dirección**: Calle Sarmiento 1285, Sarmiento, Chubut, Argentina
 
 ## 🧱 Foundation de Normalización de UI
 
